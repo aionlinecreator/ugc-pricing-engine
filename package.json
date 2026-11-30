@@ -1,0 +1,19 @@
+{
+  "name": "ugc-pricing-engine",
+  "version": "1.0.0",
+  "description": "Zero-cost UGC Creator Base Pricing Calculator & Rate Card Generator",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "dev": "serve ."
+  },
+  "keywords": [
+    "ugc",
+    "ugc-creator",
+    "pricing-calculator",
+    "rate-card",
+    "creator-economy"
+  ],
+  "author": "aionlinecreator",
+  "license": "MIT"
+}

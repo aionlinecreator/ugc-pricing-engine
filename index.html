@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UGC Pricing Engine - Base Price Calculator & Rate Card Generator</title>
-  <meta name="description" content="Kalkulator harga dasar UGC Creator untuk pasar Indonesia, Regional, dan Global. Dilengkapi generator Rate Card, Quote PDF, dan Skrip Pitching Negosiasi.">
+  <title>UGC Rate Engine — Professional Creator Pricing & Rate Card Suite</title>
+  <meta name="description" content="Commercial-grade rate calculator, usage rights licensing engine, and professional rate card generator for User-Generated Content creators and performance marketing teams.">
   
-  <!-- Google Fonts -->
+  <!-- Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,17 +19,15 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#312e81',
+            zinc: {
+              850: '#1e1e24',
+              900: '#141417',
+              925: '#0e0e11',
+              950: '#09090b',
             }
           }
         }
@@ -37,419 +35,455 @@
     }
   </script>
 
-  <!-- Lucide Icons CDN -->
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    /* Custom scrollbar & print styling */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    /* Elite Minimalist Utility Styling */
+    * {
+      border-color: #27272a;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    body {
+      background-color: #09090b;
+      color: #e4e4e7;
+    }
 
+    /* Custom Minimal Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+    /* Number input styling without arrows */
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+      -webkit-appearance: none; 
+      margin: 0; 
+    }
+    input[type=number] { -moz-appearance: textfield; }
+
+    /* Print Architecture (Swiss Minimalist Editorial Invoice) */
     @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
       body * { visibility: hidden; }
-      #printable-ratecard, #printable-ratecard * { visibility: visible; }
+      #printable-ratecard, #printable-ratecard * { 
+        visibility: visible; 
+      }
       #printable-ratecard {
         position: absolute;
         left: 0;
         top: 0;
         width: 100%;
         margin: 0;
-        padding: 20px;
-        background: white !important;
-        color: black !important;
+        padding: 40px !important;
+        background: #ffffff !important;
+        color: #09090b !important;
+        border: none !important;
         box-shadow: none !important;
       }
       .no-print { display: none !important; }
+      table { border-collapse: collapse; }
+      th, td { border-bottom: 1px solid #e4e4e7 !important; color: #09090b !important; }
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+<body class="min-h-screen flex flex-col font-sans selection:bg-zinc-800 selection:text-white">
 
-  <!-- TOP HEADER -->
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+  <!-- TOP STATUS BAR & GLOBAL NAV -->
+  <header class="border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      
+      <!-- Brand & Product Title -->
       <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/20">
-          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <div class="w-7 h-7 rounded-md bg-white flex items-center justify-center text-zinc-950 shadow-sm">
+          <i data-lucide="layers" class="w-4 h-4 stroke-[2.2]"></i>
         </div>
-        <div>
-          <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-300 bg-clip-text text-transparent">UGC Pricing Engine</span>
-          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-xs font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/20 rounded-full">Zero Cost Pro</span>
+        <div class="flex items-center space-x-2">
+          <span class="font-semibold text-sm tracking-tight text-white">UGC Rate Engine</span>
+          <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-zinc-800/90 text-zinc-400 border border-zinc-700/60 font-medium">v1.2</span>
         </div>
       </div>
 
-      <!-- Currency Switcher & GitHub Link -->
+      <!-- Controls: Currency Switcher & GitHub -->
       <div class="flex items-center space-x-3">
-        <div class="flex items-center bg-slate-800/80 p-1 rounded-lg border border-slate-700/80 text-xs font-medium">
-          <button onclick="setCurrency('IDR')" id="curr-idr" class="px-2.5 py-1 rounded-md transition-all bg-brand-600 text-white shadow">IDR (Rp)</button>
-          <button onclick="setCurrency('USD')" id="curr-usd" class="px-2.5 py-1 rounded-md transition-all text-slate-400 hover:text-white">USD ($)</button>
-          <button onclick="setCurrency('SGD')" id="curr-sgd" class="px-2.5 py-1 rounded-md transition-all text-slate-400 hover:text-white">SGD (S$)</button>
+        
+        <!-- Segmented Currency Switcher -->
+        <div class="flex items-center bg-zinc-900 p-0.5 rounded-lg border border-zinc-800 text-xs font-mono font-medium">
+          <button onclick="setCurrency('USD')" id="curr-usd" class="px-2.5 py-1 rounded-md transition-all bg-zinc-800 text-white shadow-sm">USD ($)</button>
+          <button onclick="setCurrency('EUR')" id="curr-eur" class="px-2.5 py-1 rounded-md transition-all text-zinc-400 hover:text-white">EUR (€)</button>
+          <button onclick="setCurrency('GBP')" id="curr-gbp" class="px-2.5 py-1 rounded-md transition-all text-zinc-400 hover:text-white">GBP (£)</button>
+          <button onclick="setCurrency('SGD')" id="curr-sgd" class="px-2.5 py-1 rounded-md transition-all text-zinc-400 hover:text-white">SGD (S$)</button>
+          <button onclick="setCurrency('IDR')" id="curr-idr" class="px-2.5 py-1 rounded-md transition-all text-zinc-400 hover:text-white">IDR (Rp)</button>
         </div>
 
         <a href="https://github.com/aionlinecreator/ugc-pricing-engine" target="_blank" rel="noopener noreferrer" 
-           class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
-          <i data-lucide="github" class="w-4 h-4"></i>
-          <span class="hidden md:inline">GitHub</span>
+           class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs font-medium border border-zinc-800 transition">
+          <i data-lucide="github" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Repo</span>
         </a>
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 sm:space-x-4 border-t border-slate-800/60 overflow-x-auto text-sm">
-      <button onclick="switchTab('calculator')" id="tab-calculator" class="nav-tab py-3 px-3 font-semibold border-b-2 border-brand-500 text-white flex items-center space-x-2 whitespace-nowrap">
-        <i data-lucide="calculator" class="w-4 h-4 text-brand-400"></i>
-        <span>Kalkulator Tarif</span>
+    <!-- Minimalist Tab Navigation -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex space-x-6 border-t border-zinc-900 text-xs overflow-x-auto">
+      <button onclick="switchTab('calculator')" id="tab-calculator" class="nav-tab py-2.5 font-medium border-b border-white text-white flex items-center space-x-2 whitespace-nowrap transition-colors">
+        <i data-lucide="sliders" class="w-3.5 h-3.5 text-zinc-400"></i>
+        <span>Rate Calculator</span>
       </button>
-      <button onclick="switchTab('ratecard')" id="tab-ratecard" class="nav-tab py-3 px-3 font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2 whitespace-nowrap">
-        <i data-lucide="file-text" class="w-4 h-4"></i>
-        <span>Rate Card & Quotation</span>
+      <button onclick="switchTab('ratecard')" id="tab-ratecard" class="nav-tab py-2.5 font-medium border-b border-transparent text-zinc-400 hover:text-zinc-200 flex items-center space-x-2 whitespace-nowrap transition-colors">
+        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+        <span>Quotation & Rate Card</span>
       </button>
-      <button onclick="switchTab('scripts')" id="tab-scripts" class="nav-tab py-3 px-3 font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2 whitespace-nowrap">
-        <i data-lucide="message-square" class="w-4 h-4"></i>
-        <span>Skrip Pitch & Negosiasi</span>
+      <button onclick="switchTab('scripts')" id="tab-scripts" class="nav-tab py-2.5 font-medium border-b border-transparent text-zinc-400 hover:text-zinc-200 flex items-center space-x-2 whitespace-nowrap transition-colors">
+        <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+        <span>Pitch & Negotiation Scripts</span>
       </button>
-      <button onclick="switchTab('benchmark')" id="tab-benchmark" class="nav-tab py-3 px-3 font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2 whitespace-nowrap">
-        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-        <span>Database Benchmark</span>
+      <button onclick="switchTab('benchmarks')" id="tab-benchmarks" class="nav-tab py-2.5 font-medium border-b border-transparent text-zinc-400 hover:text-zinc-200 flex items-center space-x-2 whitespace-nowrap transition-colors">
+        <i data-lucide="table" class="w-3.5 h-3.5"></i>
+        <span>Market Benchmarks</span>
       </button>
     </div>
   </header>
 
-  <!-- MAIN WRAPPER -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
 
-    <!-- ==================== TAB 1: KALKULATOR TARIF ==================== -->
-    <div id="view-calculator" class="tab-view block space-y-8">
+    <!-- ==================== VIEW 1: RATE CALCULATOR ==================== -->
+    <div id="view-calculator" class="tab-view block space-y-6">
       
-      <!-- HERO BANNER -->
-      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-brand-950/40 to-slate-900 border border-slate-800 p-6 md:p-8">
-        <div class="max-w-2xl">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Algoritma Direct Response & Usage Rights 2026
-          </span>
-          <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Hitung Nilai Asli Konten UGC Kamu Secara Adil</h1>
-          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-            Berhenti mengalami <span class="text-rose-400 font-medium">underpricing</span>! Hitung biaya kreasi, variasi hook A/B testing, hak pakai paid ads, dan whitelisting secara presisi untuk brand lokal maupun luar negeri.
+      <!-- SUBTLE INTRO HEADER -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-800/80 pb-5 gap-3">
+        <div>
+          <h1 class="text-xl font-semibold tracking-tight text-white">Commercial UGC Valuation Engine</h1>
+          <p class="text-xs text-zinc-400 mt-1 max-w-2xl leading-relaxed">
+            Configure deliverables, testing variations, client tier, and commercial paid media usage rights to generate accurate market-tested rates.
           </p>
+        </div>
+        <div class="flex items-center space-x-2 text-xs text-zinc-400 font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Live SOW Engine</span>
         </div>
       </div>
 
-      <!-- MAIN CALCULATOR GRID -->
+      <!-- MAIN WORKSPACE: 2 COLUMNS (7 COLS / 5 COLS) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        <!-- FORM CONFIGURATION (LEFT: 7 Cols) -->
-        <div class="lg:col-span-7 space-y-6">
+        <!-- LEFT PANEL: CONFIGURATION MATRIX (7 COLS) -->
+        <div class="lg:col-span-7 space-y-5">
           
-          <!-- STEP 1: SKILL & MARKET -->
-          <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-6 space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div class="flex items-center space-x-2">
-                <span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-400 text-xs font-bold flex items-center justify-center">1</span>
-                <h2 class="font-bold text-white text-base">Tingkat Skill & Target Pasar</h2>
+          <!-- SECTION 1: CREATOR PROFILE & CLIENT REGION -->
+          <div class="bg-zinc-900/60 rounded-xl border border-zinc-800/80 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">1. Experience & Market Territory</span>
+            </div>
+
+            <!-- Experience Tier Segmented Cards -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-medium text-zinc-300">Creator Expertise Tier</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                
+                <button type="button" onclick="setSkillTier('beginner')" id="skill-beginner" class="skill-btn p-3 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-850 text-left transition">
+                  <div class="text-xs font-semibold text-zinc-200">Entry / Emerging</div>
+                  <div class="text-[10px] text-zinc-500 mt-0.5">0–1 yr, basic setup</div>
+                  <div class="text-[10px] text-zinc-400 font-mono mt-1 font-medium">0.6× Base</div>
+                </button>
+
+                <button type="button" onclick="setSkillTier('intermediate')" id="skill-intermediate" class="skill-btn p-3 rounded-lg border border-white bg-zinc-800 text-left transition">
+                  <div class="text-xs font-semibold text-white flex items-center justify-between">Established <i data-lucide="check" class="w-3 h-3 text-white"></i></div>
+                  <div class="text-[10px] text-zinc-400 mt-0.5">Proven b-roll & pacing</div>
+                  <div class="text-[10px] text-zinc-300 font-mono mt-1 font-medium">1.0× Baseline</div>
+                </button>
+
+                <button type="button" onclick="setSkillTier('advanced')" id="skill-advanced" class="skill-btn p-3 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-850 text-left transition">
+                  <div class="text-xs font-semibold text-zinc-200">Direct Response</div>
+                  <div class="text-[10px] text-zinc-500 mt-0.5">CTR & ROAS specialist</div>
+                  <div class="text-[10px] text-zinc-400 font-mono mt-1 font-medium">2.2× Base</div>
+                </button>
+
+                <button type="button" onclick="setSkillTier('elite')" id="skill-elite" class="skill-btn p-3 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-850 text-left transition">
+                  <div class="text-xs font-semibold text-zinc-200">Elite / Category Lead</div>
+                  <div class="text-[10px] text-zinc-500 mt-0.5">Commercial studio grade</div>
+                  <div class="text-[10px] text-zinc-400 font-mono mt-1 font-medium">4.2× Base</div>
+                </button>
+
               </div>
             </div>
 
-            <!-- Skill Tier -->
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Level Pengalaman / Kualitas Portofolio</label>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <button type="button" onclick="setSkillTier('beginner')" id="skill-beginner" class="skill-btn p-3 rounded-xl border border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-left transition-all">
-                  <div class="text-xs font-bold text-white">Pemula</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">Porto 1–5 video, HP standar</div>
-                  <div class="text-[10px] text-brand-400 font-mono mt-1 font-semibold">0.6x Base</div>
-                </button>
-                <button type="button" onclick="setSkillTier('intermediate')" id="skill-intermediate" class="skill-btn p-3 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-left transition-all">
-                  <div class="text-xs font-bold text-white flex items-center justify-between">Menengah <i data-lucide="check" class="w-3.5 h-3.5 text-brand-400"></i></div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">Lighting & mic bagus, b-roll rapi</div>
-                  <div class="text-[10px] text-brand-400 font-mono mt-1 font-semibold">1.0x Base</div>
-                </button>
-                <button type="button" onclick="setSkillTier('advanced')" id="skill-advanced" class="skill-btn p-3 rounded-xl border border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-left transition-all">
-                  <div class="text-xs font-bold text-white">Direct Response</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">Paham CTR, Hook Rate, ROAS</div>
-                  <div class="text-[10px] text-brand-400 font-mono mt-1 font-semibold">2.2x Base</div>
-                </button>
-                <button type="button" onclick="setSkillTier('elite')" id="skill-elite" class="skill-btn p-3 rounded-xl border border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-left transition-all">
-                  <div class="text-xs font-bold text-white">Elite Niche</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">Top Tier / Studio Komersial</div>
-                  <div class="text-[10px] text-brand-400 font-mono mt-1 font-semibold">4.5x Base</div>
-                </button>
-              </div>
-            </div>
-
-            <!-- Target Market Region -->
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Negara / Wilayah Pasar Klien</label>
-              <select id="market-region" onchange="calculateRate()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 font-medium transition">
-                <option value="id" selected>🇮🇩 Indonesia (Pasar Lokal)</option>
-                <option value="sea_emerging">🇲🇾 🇵🇭 🇹🇭 Asia Tenggara Berkembang (Malaysia, Filipina, Thailand)</option>
-                <option value="sg">🇸🇬 Singapura (Regional SEA Hub)</option>
-                <option value="tier2">🇪🇺 🇦🇪 Global Tier 2 (Eropa Barat, UAE/GCC, Jepang)</option>
-                <option value="tier1">🇺🇸 🇬🇧 🇦🇺 🇨🇦 Global Tier 1 (USA, UK, Australia, Canada)</option>
+            <!-- Client Territory / Geographic Purchasing Power -->
+            <div class="space-y-1.5 pt-1">
+              <label class="block text-xs font-medium text-zinc-300">Client / Brand Market Territory</label>
+              <select id="market-region" onchange="calculateRate()" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-zinc-500 transition font-medium">
+                <option value="tier1" selected>North America & Commonwealth (US, UK, CA, AU) — Tier 1 Base</option>
+                <option value="tier2">Western Europe & GCC (DE, FR, NL, UAE) — Tier 2 Base</option>
+                <option value="sg">Singapore & Regional Hub (SG) — APAC Enterprise</option>
+                <option value="sea_emerging">Southeast Asia Regional (MY, PH, TH, VN)</option>
+                <option value="id">Indonesia Domestic Market (IDR Benchmark)</option>
               </select>
             </div>
           </div>
 
-          <!-- STEP 2: DELIVERABLES & AD-ONS -->
-          <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-6 space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div class="flex items-center space-x-2">
-                <span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-400 text-xs font-bold flex items-center justify-center">2</span>
-                <h2 class="font-bold text-white text-base">Paket Konten & Add-ons (Deliverables)</h2>
-              </div>
+          <!-- SECTION 2: DELIVERABLES & AD VARIATIONS -->
+          <div class="bg-zinc-900/60 rounded-xl border border-zinc-800/80 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">2. Creative Deliverables & Iterations</span>
             </div>
 
             <!-- Main Video Stepper -->
-            <div class="flex items-center justify-between bg-slate-800/50 p-3.5 rounded-xl border border-slate-700/60">
+            <div class="flex items-center justify-between py-2 border-b border-zinc-800/60">
               <div>
-                <div class="text-sm font-bold text-white">Video Utama (9:16 Short-form, 15–60 detik)</div>
-                <div class="text-xs text-slate-400">Video selesai edit, siap tayang organik di akun brand</div>
+                <div class="text-xs font-medium text-white">Full-Edited Short-Form Video (9:16)</div>
+                <div class="text-[11px] text-zinc-400">15–60s native format (TikTok / Reels / Shorts) with dynamic captions & pacing</div>
               </div>
-              <div class="flex items-center space-x-3">
-                <button type="button" onclick="changeQuantity('videoCount', -1)" class="w-8 h-8 rounded-lg bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center font-bold transition">-</button>
-                <span id="videoCountDisplay" class="font-mono text-base font-bold text-brand-400 w-6 text-center">1</span>
-                <button type="button" onclick="changeQuantity('videoCount', 1)" class="w-8 h-8 rounded-lg bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center font-bold transition">+</button>
+              <div class="flex items-center space-x-2">
+                <button type="button" onclick="changeQuantity('videoCount', -1)" class="w-7 h-7 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center font-mono text-sm transition">-</button>
+                <span id="videoCountDisplay" class="font-mono text-xs font-semibold text-white w-6 text-center">1</span>
+                <button type="button" onclick="changeQuantity('videoCount', 1)" class="w-7 h-7 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center font-mono text-sm transition">+</button>
               </div>
             </div>
 
-            <!-- Extra Hook Stepper -->
-            <div class="flex items-center justify-between bg-slate-800/50 p-3.5 rounded-xl border border-slate-700/60">
+            <!-- Hook Variations Stepper -->
+            <div class="flex items-center justify-between py-2 border-b border-zinc-800/60">
               <div>
-                <div class="text-sm font-bold text-white flex items-center gap-1.5">
-                  Variasi Hook Ekstra (A/B Testing)
-                  <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 rounded">+25% Base</span>
+                <div class="text-xs font-medium text-white flex items-center space-x-1.5">
+                  <span>Additional Hook Variations</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-300 font-medium">+25% Base</span>
                 </div>
-                <div class="text-xs text-slate-400">3–5 detik pembuka alternatif dengan badan video yang sama</div>
+                <div class="text-[11px] text-zinc-400">Alternative 3–5s opening angles for paid creative A/B testing</div>
               </div>
-              <div class="flex items-center space-x-3">
-                <button type="button" onclick="changeQuantity('hookCount', -1)" class="w-8 h-8 rounded-lg bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center font-bold transition">-</button>
-                <span id="hookCountDisplay" class="font-mono text-base font-bold text-brand-400 w-6 text-center">0</span>
-                <button type="button" onclick="changeQuantity('hookCount', 1)" class="w-8 h-8 rounded-lg bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center font-bold transition">+</button>
+              <div class="flex items-center space-x-2">
+                <button type="button" onclick="changeQuantity('hookCount', -1)" class="w-7 h-7 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center font-mono text-sm transition">-</button>
+                <span id="hookCountDisplay" class="font-mono text-xs font-semibold text-white w-6 text-center">0</span>
+                <button type="button" onclick="changeQuantity('hookCount', 1)" class="w-7 h-7 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center font-mono text-sm transition">+</button>
               </div>
             </div>
 
-            <!-- Extra CTA Stepper -->
-            <div class="flex items-center justify-between bg-slate-800/50 p-3.5 rounded-xl border border-slate-700/60">
+            <!-- CTA Variations Stepper -->
+            <div class="flex items-center justify-between py-2 border-b border-zinc-800/60">
               <div>
-                <div class="text-sm font-bold text-white flex items-center gap-1.5">
-                  Variasi Call To Action (CTA) Ekstra
-                  <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 rounded">+15% Base</span>
+                <div class="text-xs font-medium text-white flex items-center space-x-1.5">
+                  <span>Additional Call-to-Action (CTA) Angles</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-300 font-medium">+15% Base</span>
                 </div>
-                <div class="text-xs text-slate-400">Penutup alternatif (diskon promo, ajakan beli, dll)</div>
+                <div class="text-[11px] text-zinc-400">Alternative conversion closers (urgency, discount, social proof)</div>
               </div>
-              <div class="flex items-center space-x-3">
-                <button type="button" onclick="changeQuantity('ctaCount', -1)" class="w-8 h-8 rounded-lg bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center font-bold transition">-</button>
-                <span id="ctaCountDisplay" class="font-mono text-base font-bold text-brand-400 w-6 text-center">0</span>
-                <button type="button" onclick="changeQuantity('ctaCount', 1)" class="w-8 h-8 rounded-lg bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center font-bold transition">+</button>
+              <div class="flex items-center space-x-2">
+                <button type="button" onclick="changeQuantity('ctaCount', -1)" class="w-7 h-7 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center font-mono text-sm transition">-</button>
+                <span id="ctaCountDisplay" class="font-mono text-xs font-semibold text-white w-6 text-center">0</span>
+                <button type="button" onclick="changeQuantity('ctaCount', 1)" class="w-7 h-7 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center font-mono text-sm transition">+</button>
               </div>
             </div>
 
-            <!-- Static Photos Stepper -->
-            <div class="flex items-center justify-between bg-slate-800/50 p-3.5 rounded-xl border border-slate-700/60">
+            <!-- Static Lifestyle Photos Stepper -->
+            <div class="flex items-center justify-between py-2">
               <div>
-                <div class="text-sm font-bold text-white">Foto Statis High-Res UGC (Lifestyle/Holding Product)</div>
-                <div class="text-xs text-slate-400">Foto tajam untuk feed, carousel, atau website e-commerce</div>
+                <div class="text-xs font-medium text-white">High-Resolution Static UGC Stills</div>
+                <div class="text-[11px] text-zinc-400">Unfiltered editorial or product-in-use shots for PDPs, Meta carousels & banners</div>
               </div>
-              <div class="flex items-center space-x-3">
-                <button type="button" onclick="changeQuantity('photoCount', -1)" class="w-8 h-8 rounded-lg bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center font-bold transition">-</button>
-                <span id="photoCountDisplay" class="font-mono text-base font-bold text-brand-400 w-6 text-center">0</span>
-                <button type="button" onclick="changeQuantity('photoCount', 1)" class="w-8 h-8 rounded-lg bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center font-bold transition">+</button>
+              <div class="flex items-center space-x-2">
+                <button type="button" onclick="changeQuantity('photoCount', -1)" class="w-7 h-7 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center font-mono text-sm transition">-</button>
+                <span id="photoCountDisplay" class="font-mono text-xs font-semibold text-white w-6 text-center">0</span>
+                <button type="button" onclick="changeQuantity('photoCount', 1)" class="w-7 h-7 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center font-mono text-sm transition">+</button>
               </div>
             </div>
 
-            <!-- Checkbox Addons -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <label class="flex items-start space-x-3 p-3 rounded-xl bg-slate-800/40 border border-slate-700/60 cursor-pointer hover:bg-slate-800/80 transition">
-                <input type="checkbox" id="addon-raw" onchange="calculateRate()" class="mt-1 rounded text-brand-600 focus:ring-brand-500 bg-slate-700 border-slate-600">
+            <!-- Add-on Switches / Checkboxes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-zinc-800/80">
+              
+              <label class="flex items-start space-x-3 p-3 rounded-lg bg-zinc-900 border border-zinc-800 cursor-pointer hover:border-zinc-700 transition">
+                <input type="checkbox" id="addon-raw" onchange="calculateRate()" class="mt-0.5 rounded border-zinc-700 bg-zinc-800 text-zinc-100 focus:ring-0">
                 <div>
-                  <div class="text-xs font-bold text-white">Raw Footage (+40% Base)</div>
-                  <div class="text-[11px] text-slate-400">Hak brand untuk simpan & edit ulang semua klip mentah</div>
+                  <div class="text-xs font-medium text-white">Raw Footage Handover</div>
+                  <div class="text-[11px] text-zinc-400 mt-0.5">+40% Base. Grants client internal re-editing rights of raw b-roll.</div>
                 </div>
               </label>
 
-              <label class="flex items-start space-x-3 p-3 rounded-xl bg-slate-800/40 border border-slate-700/60 cursor-pointer hover:bg-slate-800/80 transition">
-                <input type="checkbox" id="addon-script" onchange="calculateRate()" class="mt-1 rounded text-brand-600 focus:ring-brand-500 bg-slate-700 border-slate-600">
+              <label class="flex items-start space-x-3 p-3 rounded-lg bg-zinc-900 border border-zinc-800 cursor-pointer hover:border-zinc-700 transition">
+                <input type="checkbox" id="addon-script" onchange="calculateRate()" class="mt-0.5 rounded border-zinc-700 bg-zinc-800 text-zinc-100 focus:ring-0">
                 <div>
-                  <div class="text-xs font-bold text-white">Scriptwriting & Konsep Mandiri</div>
-                  <div class="text-[11px] text-slate-400">Creator meriset angle & menulis skrip lengkap dari nol</div>
+                  <div class="text-xs font-medium text-white">Concepting & Scriptwriting</div>
+                  <div class="text-[11px] text-zinc-400 mt-0.5">Creator researches pain points and formulates the angle from scratch.</div>
                 </div>
               </label>
 
-              <label class="flex items-start space-x-3 p-3 rounded-xl bg-slate-800/40 border border-slate-700/60 cursor-pointer hover:bg-slate-800/80 transition">
-                <input type="checkbox" id="addon-whitelisting" onchange="calculateRate()" class="mt-1 rounded text-brand-600 focus:ring-brand-500 bg-slate-700 border-slate-600">
+              <label class="flex items-start space-x-3 p-3 rounded-lg bg-zinc-900 border border-zinc-800 cursor-pointer hover:border-zinc-700 transition">
+                <input type="checkbox" id="addon-whitelisting" onchange="calculateRate()" class="mt-0.5 rounded border-zinc-700 bg-zinc-800 text-zinc-100 focus:ring-0">
                 <div>
-                  <div class="text-xs font-bold text-white">Spark Ads / Whitelisting Code</div>
-                  <div class="text-[11px] text-slate-400">Iklan ditayangkan menggunakan nama akun & identitas creator</div>
+                  <div class="text-xs font-medium text-white">Spark Ads / Whitelisting Access</div>
+                  <div class="text-[11px] text-zinc-400 mt-0.5">Ad delivers through creator's authentic handle via ad code token.</div>
                 </div>
               </label>
 
-              <label class="flex items-start space-x-3 p-3 rounded-xl bg-slate-800/40 border border-slate-700/60 cursor-pointer hover:bg-slate-800/80 transition">
-                <input type="checkbox" id="addon-rush" onchange="calculateRate()" class="mt-1 rounded text-brand-600 focus:ring-brand-500 bg-slate-700 border-slate-600">
+              <label class="flex items-start space-x-3 p-3 rounded-lg bg-zinc-900 border border-zinc-800 cursor-pointer hover:border-zinc-700 transition">
+                <input type="checkbox" id="addon-rush" onchange="calculateRate()" class="mt-0.5 rounded border-zinc-700 bg-zinc-800 text-zinc-100 focus:ring-0">
                 <div>
-                  <div class="text-xs font-bold text-white">Rush Fee / Kilat (&lt; 48 Jam)</div>
-                  <div class="text-[11px] text-slate-400">+35% Biaya prioritas kilat</div>
+                  <div class="text-xs font-medium text-white">Expedited Turnaround (&lt; 48h)</div>
+                  <div class="text-[11px] text-zinc-400 mt-0.5">+35% Premium for priority delivery queue.</div>
                 </div>
               </label>
+
             </div>
+
           </div>
 
-          <!-- STEP 3: USAGE RIGHTS / PAID ADS LICENSING -->
-          <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div class="flex items-center space-x-2">
-                <span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-400 text-xs font-bold flex items-center justify-center">3</span>
-                <h2 class="font-bold text-white text-base">Hak Penggunaan Iklan (Paid Ads Usage Rights)</h2>
-              </div>
-              <span class="text-xs text-amber-400 font-semibold flex items-center gap-1">
-                <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Jangan gratiskan!
-              </span>
+          <!-- SECTION 3: COMMERCIAL USAGE RIGHTS & PAID MEDIA -->
+          <div class="bg-zinc-900/60 rounded-xl border border-zinc-800/80 p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">3. Commercial Licensing & Paid Media Window</span>
+              <span class="text-[11px] font-mono text-zinc-400">Digital Ad Placement</span>
             </div>
 
-            <p class="text-xs text-slate-400">
-              Jika brand ingin mem-boost video di TikTok Ads Manager / Facebook Ads Manager, mereka wajib membayar royalti lisensi durasi tayang:
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Paid distribution via Meta Ads Manager, TikTok Ads, or Google Ads multiplies campaign reach and client revenue. Usage rights are billed separately from production fees.
             </p>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              <label class="p-3 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer hover:bg-slate-800 transition flex items-center space-x-2">
-                <input type="radio" name="usage" value="organic" onchange="calculateRate()" checked class="text-brand-600 focus:ring-brand-500 bg-slate-700">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+              
+              <label class="p-3 rounded-lg border border-zinc-800 bg-zinc-900 cursor-pointer hover:border-zinc-700 transition flex items-start space-x-2">
+                <input type="radio" name="usage" value="organic" onchange="calculateRate()" checked class="mt-0.5 text-zinc-100 border-zinc-700 bg-zinc-800 focus:ring-0">
                 <div>
-                  <div class="text-xs font-bold text-white">Organik Saja</div>
-                  <div class="text-[10px] text-slate-400">+0% (Hanya post brand)</div>
+                  <div class="text-xs font-medium text-zinc-200">Organic Posting Only</div>
+                  <div class="text-[10px] text-zinc-500 mt-0.5">+0% (Brand channels only)</div>
                 </div>
               </label>
 
-              <label class="p-3 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer hover:bg-slate-800 transition flex items-center space-x-2">
-                <input type="radio" name="usage" value="30days" onchange="calculateRate()" class="text-brand-600 focus:ring-brand-500 bg-slate-700">
+              <label class="p-3 rounded-lg border border-zinc-800 bg-zinc-900 cursor-pointer hover:border-zinc-700 transition flex items-start space-x-2">
+                <input type="radio" name="usage" value="30days" onchange="calculateRate()" class="mt-0.5 text-zinc-100 border-zinc-700 bg-zinc-800 focus:ring-0">
                 <div>
-                  <div class="text-xs font-bold text-white">Paid Ads 30 Hari</div>
-                  <div class="text-[10px] text-emerald-400 font-semibold">+35% Lisensi Iklan</div>
+                  <div class="text-xs font-medium text-zinc-200">Paid Ads (30 Days)</div>
+                  <div class="text-[10px] text-zinc-400 font-mono mt-0.5">+35% Licensing Fee</div>
                 </div>
               </label>
 
-              <label class="p-3 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer hover:bg-slate-800 transition flex items-center space-x-2">
-                <input type="radio" name="usage" value="60days" onchange="calculateRate()" class="text-brand-600 focus:ring-brand-500 bg-slate-700">
+              <label class="p-3 rounded-lg border border-zinc-800 bg-zinc-900 cursor-pointer hover:border-zinc-700 transition flex items-start space-x-2">
+                <input type="radio" name="usage" value="60days" onchange="calculateRate()" class="mt-0.5 text-zinc-100 border-zinc-700 bg-zinc-800 focus:ring-0">
                 <div>
-                  <div class="text-xs font-bold text-white">Paid Ads 60 Hari</div>
-                  <div class="text-[10px] text-emerald-400 font-semibold">+65% Lisensi Iklan</div>
+                  <div class="text-xs font-medium text-zinc-200">Paid Ads (60 Days)</div>
+                  <div class="text-[10px] text-zinc-400 font-mono mt-0.5">+65% Licensing Fee</div>
                 </div>
               </label>
 
-              <label class="p-3 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer hover:bg-slate-800 transition flex items-center space-x-2">
-                <input type="radio" name="usage" value="90days" onchange="calculateRate()" class="text-brand-600 focus:ring-brand-500 bg-slate-700">
+              <label class="p-3 rounded-lg border border-zinc-800 bg-zinc-900 cursor-pointer hover:border-zinc-700 transition flex items-start space-x-2">
+                <input type="radio" name="usage" value="90days" onchange="calculateRate()" class="mt-0.5 text-zinc-100 border-zinc-700 bg-zinc-800 focus:ring-0">
                 <div>
-                  <div class="text-xs font-bold text-white">Paid Ads 90 Hari</div>
-                  <div class="text-[10px] text-emerald-400 font-semibold">+90% (Standard Brand)</div>
+                  <div class="text-xs font-medium text-zinc-200">Paid Ads (90 Days)</div>
+                  <div class="text-[10px] text-zinc-300 font-mono mt-0.5">+90% (Industry Standard)</div>
                 </div>
               </label>
 
-              <label class="p-3 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer hover:bg-slate-800 transition flex items-center space-x-2">
-                <input type="radio" name="usage" value="365days" onchange="calculateRate()" class="text-brand-600 focus:ring-brand-500 bg-slate-700">
+              <label class="p-3 rounded-lg border border-zinc-800 bg-zinc-900 cursor-pointer hover:border-zinc-700 transition flex items-start space-x-2">
+                <input type="radio" name="usage" value="365days" onchange="calculateRate()" class="mt-0.5 text-zinc-100 border-zinc-700 bg-zinc-800 focus:ring-0">
                 <div>
-                  <div class="text-xs font-bold text-white">Paid Ads 1 Tahun</div>
-                  <div class="text-[10px] text-emerald-400 font-semibold">+150% Lisensi Iklan</div>
+                  <div class="text-xs font-medium text-zinc-200">Paid Ads (1 Full Year)</div>
+                  <div class="text-[10px] text-zinc-400 font-mono mt-0.5">+150% Licensing Fee</div>
                 </div>
               </label>
 
-              <label class="p-3 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer hover:bg-slate-800 transition flex items-center space-x-2">
-                <input type="radio" name="usage" value="buyout" onchange="calculateRate()" class="text-brand-600 focus:ring-brand-500 bg-slate-700">
+              <label class="p-3 rounded-lg border border-zinc-800 bg-zinc-900 cursor-pointer hover:border-zinc-700 transition flex items-start space-x-2">
+                <input type="radio" name="usage" value="buyout" onchange="calculateRate()" class="mt-0.5 text-zinc-100 border-zinc-700 bg-zinc-800 focus:ring-0">
                 <div>
-                  <div class="text-xs font-bold text-white">Full Buyout / Selamanya</div>
-                  <div class="text-[10px] text-purple-400 font-semibold">+250% Hak Eksklusif</div>
+                  <div class="text-xs font-medium text-zinc-200">Perpetual Buyout</div>
+                  <div class="text-[10px] text-zinc-300 font-mono mt-0.5">+250% In Perpetuity</div>
                 </div>
               </label>
+
             </div>
+
           </div>
 
         </div>
 
-        <!-- STICKY RESULTS PANEL (RIGHT: 5 Cols) -->
-        <div class="lg:col-span-5 sticky top-24 space-y-6">
+        <!-- RIGHT PANEL: VALUATION SUMMARY & ACTIONS (5 COLS) -->
+        <div class="lg:col-span-5 sticky top-20 space-y-4">
           
-          <div class="bg-gradient-to-b from-slate-900 to-slate-950 rounded-2xl border-2 border-brand-500/40 p-6 shadow-2xl shadow-brand-500/10 space-y-6">
+          <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6 space-y-5">
             
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-800/80">
               <div>
-                <span class="text-xs font-bold text-brand-400 uppercase tracking-wider">Rekomendasi Tarif UGC</span>
-                <h3 class="text-sm text-slate-300">Estimasi Fair Market Rate</h3>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Total Project Valuation</span>
+                <div class="text-xs font-medium text-zinc-300 mt-0.5">Commercial Scope Quote</div>
               </div>
-              <span id="market-badge" class="px-2.5 py-1 text-xs font-bold bg-slate-800 text-slate-300 rounded-full border border-slate-700">Indonesia</span>
+              <span id="market-badge" class="px-2 py-0.5 text-[11px] font-mono bg-zinc-800 text-zinc-300 rounded border border-zinc-700/60">Tier 1 US/UK</span>
             </div>
 
-            <!-- Price Highlight Display -->
+            <!-- Big Price Readout -->
             <div class="text-center py-2">
-              <div class="text-xs text-slate-400 font-medium mb-1">Total Nilai Proyek (Recommended)</div>
-              <div id="recommended-price" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-mono text-emerald-400">
-                Rp 0
+              <div class="text-[11px] text-zinc-500 uppercase tracking-wider font-mono font-medium">Recommended Total</div>
+              <div id="recommended-price" class="text-4xl sm:text-5xl font-semibold tracking-tight text-white font-mono mt-1">
+                $0
               </div>
-              <div class="flex items-center justify-center space-x-4 mt-2 text-xs text-slate-400">
-                <div>Min: <span id="min-price" class="font-mono font-semibold text-slate-300">Rp 0</span></div>
-                <div class="w-1 h-1 rounded-full bg-slate-600"></div>
-                <div>Max: <span id="max-price" class="font-mono font-semibold text-slate-300">Rp 0</span></div>
+              
+              <div class="flex items-center justify-center space-x-4 mt-2.5 text-xs text-zinc-400 font-mono">
+                <div>Min: <span id="min-price" class="text-zinc-300 font-medium">$0</span></div>
+                <span class="text-zinc-700">•</span>
+                <div>Max: <span id="max-price" class="text-zinc-300 font-medium">$0</span></div>
               </div>
             </div>
 
-            <!-- Detailed Cost Breakdown -->
-            <div class="space-y-2 text-xs bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
-              <div class="flex justify-between text-slate-300">
-                <span>Biaya Kreasi Dasar (<span id="summary-video-count">1</span> Video)</span>
-                <span id="summary-creative-fee" class="font-mono font-semibold">Rp 0</span>
+            <!-- Financial Line Item Breakdown -->
+            <div class="space-y-2 text-xs bg-zinc-950/70 p-4 rounded-lg border border-zinc-800/60 font-mono">
+              <div class="flex justify-between text-zinc-400">
+                <span>Base Creative (<span id="summary-video-count">1</span> video)</span>
+                <span id="summary-creative-fee" class="text-zinc-200 font-medium">$0</span>
               </div>
-              <div class="flex justify-between text-slate-300">
-                <span>Variasi Hook & CTA (<span id="summary-hook-cta-count">0</span> item)</span>
-                <span id="summary-hook-cta-fee" class="font-mono font-semibold">Rp 0</span>
+              <div class="flex justify-between text-zinc-400">
+                <span>Testing Hooks & CTAs</span>
+                <span id="summary-hook-cta-fee" class="text-zinc-200 font-medium">$0</span>
               </div>
-              <div class="flex justify-between text-slate-300">
-                <span>Add-ons (Raw/Foto/Skrip/Whitelisting)</span>
-                <span id="summary-addons-fee" class="font-mono font-semibold">Rp 0</span>
+              <div class="flex justify-between text-zinc-400">
+                <span>Add-on Scope Assets</span>
+                <span id="summary-addons-fee" class="text-zinc-200 font-medium">$0</span>
               </div>
-              <div class="flex justify-between text-emerald-400">
-                <span>Lisensi Iklan (<span id="summary-usage-name">Organik</span>)</span>
-                <span id="summary-licensing-fee" class="font-mono font-semibold">Rp 0</span>
+              <div class="flex justify-between text-zinc-300 pt-1 border-t border-zinc-900">
+                <span>Usage Rights (<span id="summary-usage-name">Organic</span>)</span>
+                <span id="summary-licensing-fee" class="text-white font-medium">$0</span>
               </div>
               <div id="summary-rush-row" class="hidden flex justify-between text-amber-400">
-                <span>Rush Fee (Prioritas &lt; 48 Jam)</span>
-                <span id="summary-rush-fee" class="font-mono font-semibold">Rp 0</span>
+                <span>Priority Rush Delivery</span>
+                <span id="summary-rush-fee" class="font-medium">$0</span>
               </div>
             </div>
 
-            <!-- Market Position Health Meter -->
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs font-semibold">
-                <span class="text-slate-400">Evaluasi Posisi Harga:</span>
-                <span id="meter-status" class="text-emerald-400 font-bold">Fair & Kompetitif</span>
+            <!-- Market Position Indicator -->
+            <div class="space-y-1.5 pt-1">
+              <div class="flex justify-between text-xs font-medium">
+                <span class="text-zinc-400">Positioning Index:</span>
+                <span id="meter-status" class="text-zinc-200 font-mono">Fair Market Sweet Spot</span>
               </div>
-              <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden flex">
-                <div class="w-1/3 bg-blue-500/60 h-full" title="Budget Friendly"></div>
-                <div class="w-1/3 bg-emerald-500 h-full" title="Fair Market"></div>
-                <div class="w-1/3 bg-purple-500/60 h-full" title="Premium Specialist"></div>
+              <div class="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden flex">
+                <div class="w-1/3 bg-zinc-600 h-full"></div>
+                <div class="w-1/3 bg-white h-full"></div>
+                <div class="w-1/3 bg-zinc-500 h-full"></div>
               </div>
-              <div class="flex justify-between text-[10px] text-slate-400">
-                <span>Entry / Starter</span>
-                <span>Sweet Spot</span>
-                <span>Premium Pro</span>
+              <div class="flex justify-between text-[10px] font-mono text-zinc-500">
+                <span>Budget</span>
+                <span>Market Standard</span>
+                <span>Premium Lead</span>
               </div>
             </div>
 
-            <!-- Smart Creator Advisory Box -->
-            <div id="smart-advisory" class="p-3.5 rounded-xl bg-brand-500/10 border border-brand-500/20 text-xs text-brand-200 leading-relaxed flex items-start space-x-2.5">
-              <i data-lucide="lightbulb" class="w-4 h-4 text-brand-400 shrink-0 mt-0.5"></i>
-              <div id="advisory-text">
-                Harga ini mencakup 1 video berkualitas menengah. Selalu tawarkan paket 3 variasi hook untuk meningkatkan konversi brand dan memperbesar nilai transaksi kamu!
+            <!-- Tactical Brief / Advisory Box -->
+            <div class="p-3.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-400 leading-relaxed space-y-1">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-medium">Negotiation Insight</div>
+              <div id="advisory-text" class="text-zinc-300 text-xs">
+                Always propose a minimum of 2 extra hook variations to ad buyers. Paid media buyers routinely budget for creative iteration tests.
               </div>
             </div>
 
             <!-- Action Buttons -->
             <div class="space-y-2 pt-2">
-              <button type="button" onclick="transferToRateCard()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-500 hover:to-violet-500 text-white font-bold text-sm shadow-lg shadow-brand-500/25 flex items-center justify-center space-x-2 transition">
+              <button type="button" onclick="transferToRateCard()" class="w-full py-2.5 px-4 rounded-lg bg-white hover:bg-zinc-200 active:scale-[0.99] text-zinc-950 font-medium text-xs flex items-center justify-center space-x-2 transition shadow-sm">
                 <i data-lucide="file-check" class="w-4 h-4"></i>
-                <span>Generate Rate Card & Invoice PDF</span>
+                <span>Open Rate Card & Invoice Document</span>
               </button>
               
-              <button type="button" onclick="transferToPitch()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs flex items-center justify-center space-x-2 transition border border-slate-700">
-                <i data-lucide="message-square" class="w-4 h-4"></i>
-                <span>Lihat Template Skrip Pitching Negosiasi</span>
+              <button type="button" onclick="transferToPitch()" class="w-full py-2.5 px-4 rounded-lg bg-zinc-800 hover:bg-zinc-750 text-zinc-200 font-medium text-xs flex items-center justify-center space-x-2 transition border border-zinc-700/60">
+                <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                <span>View Negotiation & Pitch Scripts</span>
               </button>
             </div>
 
@@ -461,164 +495,164 @@
 
     </div>
 
-    <!-- ==================== TAB 2: RATE CARD & QUOTATION ==================== -->
-    <div id="view-ratecard" class="tab-view hidden space-y-8">
+    <!-- ==================== VIEW 2: QUOTATION & RATE CARD ==================== -->
+    <div id="view-ratecard" class="tab-view hidden space-y-6">
       
-      <!-- CONTROLS & PRINT BAR -->
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-4 rounded-2xl no-print">
+      <!-- CONTROLS & PRINT ACTION BAR -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-zinc-900 border border-zinc-800 p-4 rounded-xl no-print">
         <div>
-          <h2 class="font-extrabold text-white text-lg">Quotation & Rate Card Builder</h2>
-          <p class="text-xs text-slate-400">Lengkapi data profil kamu di bawah. Klik tombol print untuk mengunduh PDF penawaran resmi berstandar A4.</p>
+          <h2 class="font-semibold text-white text-sm">Commercial Proposal & Rate Card Builder</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Edit creator metadata below. Export or print an A4 agency-standard PDF statement directly in your browser.</p>
         </div>
         <div class="flex items-center space-x-2 w-full sm:w-auto">
-          <button onclick="window.print()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs flex items-center justify-center space-x-2 transition shadow-md">
-            <i data-lucide="printer" class="w-4 h-4"></i>
+          <button onclick="window.print()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-medium text-xs flex items-center justify-center space-x-2 transition shadow-sm">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
             <span>Export / Print PDF</span>
           </button>
-          <button onclick="copyRateCardText()" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs flex items-center justify-center space-x-1.5 border border-slate-700 transition">
-            <i data-lucide="copy" class="w-4 h-4"></i>
-            <span>Copy Text</span>
+          <button onclick="copyRateCardText()" class="flex-1 sm:flex-none px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium text-xs flex items-center justify-center space-x-1.5 border border-zinc-700 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy Text Summary</span>
           </button>
         </div>
       </div>
 
-      <!-- EDITABLE PROFILE FORM (NO PRINT) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-900/60 p-5 rounded-2xl border border-slate-800 no-print">
-        <div>
-          <h3 class="text-xs font-bold text-brand-400 uppercase tracking-wider mb-3">Identitas Creator Kamu</h3>
-          <div class="space-y-3">
+      <!-- EDITABLE METADATA FORM (HIDDEN ON PRINT) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-zinc-900/40 p-4 rounded-xl border border-zinc-800/80 no-print text-xs">
+        <div class="space-y-3">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">Creator Information</span>
+          <div class="space-y-2">
             <div>
-              <label class="text-[11px] text-slate-400">Nama Lengkap / Brand Creator</label>
-              <input type="text" id="input-creator-name" value="UGC Creator Pro" oninput="updateRateCardView()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+              <label class="text-zinc-400 text-[11px]">Creator / Production Name</label>
+              <input type="text" id="input-creator-name" value="Alex Rivera Media" oninput="updateRateCardView()" class="w-full bg-zinc-900 border border-zinc-800 rounded px-2.5 py-1.5 text-zinc-200">
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="text-[11px] text-slate-400">Handle IG / TikTok</label>
-                <input type="text" id="input-creator-handle" value="@ugc.creator" oninput="updateRateCardView()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+                <label class="text-zinc-400 text-[11px]">Social Handle</label>
+                <input type="text" id="input-creator-handle" value="@alexrivera.ugc" oninput="updateRateCardView()" class="w-full bg-zinc-900 border border-zinc-800 rounded px-2.5 py-1.5 text-zinc-200">
               </div>
               <div>
-                <label class="text-[11px] text-slate-400">Link Portofolio (Canva/Notion)</label>
-                <input type="text" id="input-creator-portfolio" value="bento.me/myportfolio" oninput="updateRateCardView()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+                <label class="text-zinc-400 text-[11px]">Portfolio URL</label>
+                <input type="text" id="input-creator-portfolio" value="bento.me/alexrivera" oninput="updateRateCardView()" class="w-full bg-zinc-900 border border-zinc-800 rounded px-2.5 py-1.5 text-zinc-200">
               </div>
             </div>
             <div>
-              <label class="text-[11px] text-slate-400">Rekening Pembayaran / PayPal / Wise</label>
-              <input type="text" id="input-creator-bank" value="BCA 123456789 a.n Creator / paypal.me/creator" oninput="updateRateCardView()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+              <label class="text-zinc-400 text-[11px]">Payment / Wire Transfer Details</label>
+              <input type="text" id="input-creator-bank" value="Wise / ACH / Wire: alex@riveramedia.com" oninput="updateRateCardView()" class="w-full bg-zinc-900 border border-zinc-800 rounded px-2.5 py-1.5 text-zinc-200">
             </div>
           </div>
         </div>
 
-        <div>
-          <h3 class="text-xs font-bold text-brand-400 uppercase tracking-wider mb-3">Data Brand / Klien</h3>
-          <div class="space-y-3">
+        <div class="space-y-3">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">Client & Campaign Metadata</span>
+          <div class="space-y-2">
             <div>
-              <label class="text-[11px] text-slate-400">Nama Brand / PIC</label>
-              <input type="text" id="input-client-name" value="Glow Beauty Official" oninput="updateRateCardView()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+              <label class="text-zinc-400 text-[11px]">Client / Brand Name</label>
+              <input type="text" id="input-client-name" value="Lumina Skin Co." oninput="updateRateCardView()" class="w-full bg-zinc-900 border border-zinc-800 rounded px-2.5 py-1.5 text-zinc-200">
             </div>
             <div>
-              <label class="text-[11px] text-slate-400">Judul Kampanye / Project</label>
-              <input type="text" id="input-project-title" value="TikTok Direct Response Ads - Q1 Launch" oninput="updateRateCardView()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+              <label class="text-zinc-400 text-[11px]">Campaign Title</label>
+              <input type="text" id="input-project-title" value="Direct-Response Paid Meta Campaign (Q1)" oninput="updateRateCardView()" class="w-full bg-zinc-900 border border-zinc-800 rounded px-2.5 py-1.5 text-zinc-200">
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="text-[11px] text-slate-400">Diskon Paket / Bundling (%)</label>
-                <input type="number" id="input-discount-percent" value="0" min="0" max="50" oninput="updateRateCardView()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+                <label class="text-zinc-400 text-[11px]">Package Discount (%)</label>
+                <input type="number" id="input-discount-percent" value="0" min="0" max="50" oninput="updateRateCardView()" class="w-full bg-zinc-900 border border-zinc-800 rounded px-2.5 py-1.5 text-zinc-200">
               </div>
               <div>
-                <label class="text-[11px] text-slate-400">Masa Berlaku Penawaran</label>
-                <input type="text" id="input-quote-validity" value="14 Hari Sejak Diterbitkan" oninput="updateRateCardView()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+                <label class="text-zinc-400 text-[11px]">Offer Validity</label>
+                <input type="text" id="input-quote-validity" value="14 Days from issuance" oninput="updateRateCardView()" class="w-full bg-zinc-900 border border-zinc-800 rounded px-2.5 py-1.5 text-zinc-200">
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PRINTABLE DOCUMENT (A4 CLEAN PAPER STYLE) -->
-      <div id="printable-ratecard" class="max-w-4xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-8 sm:p-12 shadow-2xl text-slate-200 space-y-8">
+      <!-- PRINTABLE DOCUMENT (A4 SWISS MINIMALIST STYLE) -->
+      <div id="printable-ratecard" class="max-w-3xl mx-auto bg-zinc-950 border border-zinc-800 rounded-xl p-8 sm:p-12 shadow-sm text-zinc-200 space-y-8">
         
-        <!-- DOC HEADER -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-slate-800 gap-4">
+        <!-- INVOICE HEADER -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-zinc-800 gap-4">
           <div>
-            <span class="text-xs font-mono font-bold uppercase tracking-widest text-brand-400">Official Rate Card & Quotation</span>
-            <h1 id="doc-creator-name" class="text-2xl font-extrabold text-white mt-1">UGC Creator Pro</h1>
-            <div class="flex items-center space-x-3 text-xs text-slate-400 mt-1">
-              <span id="doc-creator-handle">@ugc.creator</span>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400 font-semibold">Scope of Work & Commercial Quotation</span>
+            <h1 id="doc-creator-name" class="text-xl font-bold text-white tracking-tight mt-1">Alex Rivera Media</h1>
+            <div class="flex items-center space-x-2 text-xs text-zinc-400 mt-1">
+              <span id="doc-creator-handle">@alexrivera.ugc</span>
               <span>•</span>
-              <span id="doc-creator-portfolio" class="text-brand-400 underline">bento.me/myportfolio</span>
+              <span id="doc-creator-portfolio" class="underline text-zinc-300">bento.me/alexrivera</span>
             </div>
           </div>
 
-          <div class="sm:text-right">
-            <div class="text-xs text-slate-400">Nomor Proposal: <span id="doc-quote-no" class="font-mono text-white font-semibold">UGC-2026-001</span></div>
-            <div class="text-xs text-slate-400 mt-0.5">Tanggal: <span id="doc-quote-date" class="text-white font-medium">30 Nov 2026</span></div>
-            <div class="text-xs text-emerald-400 mt-0.5">Berlaku: <span id="doc-quote-valid">14 Hari</span></div>
+          <div class="sm:text-right text-xs text-zinc-400 space-y-0.5 font-mono">
+            <div>Ref: <span id="doc-quote-no" class="text-white font-medium">UGC-2026-001</span></div>
+            <div>Date: <span id="doc-quote-date" class="text-zinc-200">November 30, 2026</span></div>
+            <div>Validity: <span id="doc-quote-valid" class="text-zinc-200">14 Days</span></div>
           </div>
         </div>
 
-        <!-- RECIPIENT INFO -->
-        <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <!-- RECIPIENT & CONTEXT -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs border-b border-zinc-800 pb-6">
           <div>
-            <div class="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Ditujukan Kepada:</div>
-            <div id="doc-client-name" class="font-bold text-white text-sm mt-0.5">Glow Beauty Official</div>
-            <div id="doc-project-title" class="text-slate-300 mt-0.5">TikTok Direct Response Ads - Q1 Launch</div>
+            <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Prepared For</div>
+            <div id="doc-client-name" class="font-semibold text-white mt-1">Lumina Skin Co.</div>
+            <div id="doc-project-title" class="text-zinc-400 mt-0.5">Direct-Response Paid Meta Campaign (Q1)</div>
           </div>
           <div>
-            <div class="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Tingkat Skill & Pasar:</div>
-            <div id="doc-tier-market" class="text-slate-200 mt-0.5">Direct Response • Pasar Indonesia</div>
-            <div class="text-slate-400 mt-0.5">Format: 9:16 Vertical Video (4K/1080p, 60fps)</div>
+            <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Asset Specifications</div>
+            <div id="doc-tier-market" class="text-zinc-300 mt-1">Direct Response Pro • Tier 1 Market</div>
+            <div class="text-zinc-400 mt-0.5">Format: 9:16 Vertical Video (4K/1080p, 60fps Native)</div>
           </div>
         </div>
 
-        <!-- ITEMIZED TABLE -->
+        <!-- ITEMIZED DELIVERABLES TABLE -->
         <div>
           <table class="w-full text-left text-xs">
             <thead>
-              <tr class="border-b border-slate-700 text-slate-400 uppercase tracking-wider text-[10px]">
-                <th class="py-3 font-semibold">Deskripsi Layanan & SOW</th>
-                <th class="py-3 font-semibold text-center">Qty</th>
-                <th class="py-3 font-semibold text-right">Tarif Satuan</th>
-                <th class="py-3 font-semibold text-right">Subtotal</th>
+              <tr class="border-b border-zinc-800 text-[10px] font-mono uppercase text-zinc-400">
+                <th class="py-2.5 font-medium">Scope Description</th>
+                <th class="py-2.5 font-medium text-center">Qty</th>
+                <th class="py-2.5 font-medium text-right">Unit Rate</th>
+                <th class="py-2.5 font-medium text-right">Amount</th>
               </tr>
             </thead>
-            <tbody id="doc-table-body" class="divide-y divide-slate-800 text-slate-300">
-              <!-- Dynamically populated via JS -->
+            <tbody id="doc-table-body" class="divide-y divide-zinc-900 text-zinc-300">
+              <!-- Rendered via JS -->
             </tbody>
-            <tfoot class="border-t-2 border-slate-700 text-xs">
+            <tfoot class="border-t border-zinc-800 text-xs font-mono">
               <tr>
-                <td colspan="3" class="py-2.5 text-right font-medium text-slate-400">Subtotal Scope:</td>
-                <td id="doc-subtotal" class="py-2.5 text-right font-mono font-bold text-white">Rp 0</td>
+                <td colspan="3" class="py-2.5 text-right text-zinc-400">Gross Scope Subtotal:</td>
+                <td id="doc-subtotal" class="py-2.5 text-right font-medium text-white">$0.00</td>
               </tr>
               <tr id="doc-discount-row" class="hidden">
-                <td colspan="3" class="py-1 text-right font-medium text-emerald-400">Diskon Paket (<span id="doc-discount-val">0</span>%):</td>
-                <td id="doc-discount-amount" class="py-1 text-right font-mono font-bold text-emerald-400">-Rp 0</td>
+                <td colspan="3" class="py-1 text-right text-zinc-400">Package Concession (<span id="doc-discount-val">0</span>%):</td>
+                <td id="doc-discount-amount" class="py-1 text-right text-zinc-300">-$0.00</td>
               </tr>
-              <tr class="border-t border-slate-800">
-                <td colspan="3" class="py-3 text-right text-sm font-extrabold text-white">TOTAL INVESTASI:</td>
-                <td id="doc-grand-total" class="py-3 text-right font-mono text-base font-extrabold text-emerald-400">Rp 0</td>
+              <tr class="border-t border-zinc-800">
+                <td colspan="3" class="py-3 text-right font-sans font-semibold text-white">TOTAL COMMERCIAL INVESTMENT:</td>
+                <td id="doc-grand-total" class="py-3 text-right text-sm font-semibold text-white">$0.00</td>
               </tr>
             </tfoot>
           </table>
         </div>
 
-        <!-- CONTRACT TERMS & CLAUSES -->
-        <div class="border-t border-slate-800 pt-6 space-y-3 text-[11px] text-slate-400 leading-relaxed">
-          <div class="font-bold text-white text-xs uppercase tracking-wider">Syarat & Ketentuan Standar (Terms of Service):</div>
-          <ol class="list-decimal list-inside space-y-1.5 pl-1">
-            <li><strong class="text-slate-300">Termin Pembayaran:</strong> Pembayaran 50% Down Payment (DP) dimuka sebelum produksi dimulai. Pelunasan 50% dilakukan sebelum penyerahan video final tanpa watermark.</li>
-            <li><strong class="text-slate-300">Batas Revisi:</strong> Sudah termasuk 1x revisi minor gratis (misal: perbaikan teks/subtitles, pemotongan transisi). Revisi skrip atau konsep yang diubah setelah video direkam dikenakan biaya 50% dari harga dasar.</li>
-            <li><strong class="text-slate-300">Batasan Hak Pakai (Usage Rights):</strong> Video hanya berhak diiklankan secara berbayar selama masa lisensi yang disepakati (<span id="doc-terms-usage">Organik</span>). Penayangan melebihi batas waktu tersebut wajib memperpanjang lisensi.</li>
-            <li><strong class="text-slate-300">Waktu Pengerjaan (Turnaround):</strong> Konten diserahkan dalam waktu 5–7 hari kerja terhitung sejak produk fisik diterima oleh creator.</li>
+        <!-- STANDARD COMMERCIAL TERMS -->
+        <div class="border-t border-zinc-800 pt-6 space-y-3 text-[11px] text-zinc-400 leading-relaxed">
+          <div class="font-semibold text-zinc-300 text-xs">Standard Commercial Terms & Licensing:</div>
+          <ol class="list-decimal list-inside space-y-1.5 pl-0.5">
+            <li><strong class="text-zinc-300">Payment Schedule:</strong> 50% upfront deposit to initiate production queue; 50% balance due upon final watermark-free asset delivery.</li>
+            <li><strong class="text-zinc-300">Revision Protocol:</strong> Includes 1 round of minor post-production adjustments (pacing, text overlays, captions). Concept or script alterations requested after filming has concluded are billable at 50% of creative base rate.</li>
+            <li><strong class="text-zinc-300">Licensing Scope:</strong> Commercial paid media rights apply strictly to the agreed window (<span id="doc-terms-usage">Organic</span>). Subsequent extensions or perpetual conversions require written addendum.</li>
+            <li><strong class="text-zinc-300">Production Window:</strong> Standard turnaround is 5–7 business days commencing upon physical delivery and verification of sample product.</li>
           </ol>
         </div>
 
-        <!-- PAYMENT DETAILS -->
-        <div class="bg-brand-950/30 border border-brand-500/20 p-4 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs gap-3">
+        <!-- PAYMENT DETAILS FOOTER -->
+        <div class="bg-zinc-900/60 border border-zinc-800 p-4 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs gap-3">
           <div>
-            <div class="text-brand-300 font-bold uppercase tracking-wider text-[10px]">Instruksi Pembayaran:</div>
-            <div id="doc-payment-info" class="text-slate-200 font-mono mt-0.5">BCA 123456789 a.n Creator</div>
+            <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Remittance Details</div>
+            <div id="doc-payment-info" class="text-zinc-200 font-mono mt-0.5">Wise / ACH: alex@riveramedia.com</div>
           </div>
-          <div class="text-[10px] text-slate-400">
-            Diterbitkan secara resmi oleh sistem <span class="text-brand-400 font-semibold">UGC Pricing Engine</span>
+          <div class="text-[10px] font-mono text-zinc-500">
+            Generated via UGC Rate Engine
           </div>
         </div>
 
@@ -626,192 +660,184 @@
 
     </div>
 
-    <!-- ==================== TAB 3: SKRIP PITCH & NEGOSIASI ==================== -->
-    <div id="view-scripts" class="tab-view hidden space-y-8">
+    <!-- ==================== VIEW 3: SCRIPTS & NEGOTIATION ==================== -->
+    <div id="view-scripts" class="tab-view hidden space-y-6">
       
-      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
-        <h2 class="text-xl font-extrabold text-white">Skrip Pitching & Negosiasi Siap Pakai</h2>
-        <p class="text-xs text-slate-400 mt-1">
-          Teks pesan profesional yang terisi otomatis dengan tarif dan rincian yang baru saja kamu hitung. Gunakan untuk pitching via Email atau DM Instagram/TikTok.
-        </p>
+      <div class="flex items-center justify-between border-b border-zinc-800/80 pb-4">
+        <div>
+          <h2 class="text-base font-semibold text-white">Direct-Response Negotiation Scripts</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Pre-populated outreach, rate confirmation, and objection-handling templates based on your active quote.</p>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         
-        <!-- SCRIPT 1: PITCH FORMAL (BAHASA INDONESIA) -->
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <!-- SCRIPT 1: FORMAL BRAND PITCH -->
+        <div class="bg-zinc-900/60 border border-zinc-800 rounded-xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-              <span class="text-xs font-bold text-brand-400">🇮🇩 Email Pitching Resmi</span>
-            </div>
-            <button onclick="copyToClipboard('script-id-formal')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1 border border-slate-700">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+            <span class="text-xs font-medium text-white">1. Inbound Rate Card & Scope Response</span>
+            <button onclick="copyToClipboard('script-inbound')" class="text-[11px] font-mono px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center space-x-1 border border-zinc-700/80 transition">
+              <i data-lucide="copy" class="w-3 h-3"></i> <span>Copy</span>
             </button>
           </div>
-          <textarea id="script-id-formal" rows="12" readonly class="w-full bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 font-sans leading-relaxed focus:outline-none"></textarea>
+          <textarea id="script-inbound" rows="11" readonly class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-xs text-zinc-300 font-mono leading-relaxed focus:outline-none"></textarea>
         </div>
 
-        <!-- SCRIPT 2: ENGLISH DIRECT RESPONSE PITCH -->
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <!-- SCRIPT 2: COLD OUTREACH SCRIPT -->
+        <div class="bg-zinc-900/60 border border-zinc-800 rounded-xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-              <span class="text-xs font-bold text-brand-400">🇺🇸 Global Pitch (English Outreach)</span>
-            </div>
-            <button onclick="copyToClipboard('script-en-pitch')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1 border border-slate-700">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+            <span class="text-xs font-medium text-white">2. Direct-Response Cold Brand Outreach</span>
+            <button onclick="copyToClipboard('script-cold')" class="text-[11px] font-mono px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center space-x-1 border border-zinc-700/80 transition">
+              <i data-lucide="copy" class="w-3 h-3"></i> <span>Copy</span>
             </button>
           </div>
-          <textarea id="script-en-pitch" rows="12" readonly class="w-full bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 font-sans leading-relaxed focus:outline-none"></textarea>
+          <textarea id="script-cold" rows="11" readonly class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-xs text-zinc-300 font-mono leading-relaxed focus:outline-none"></textarea>
         </div>
 
-        <!-- SCRIPT 3: MENOLAK BARTER / GIFTED COLLAB -->
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <!-- SCRIPT 3: PUSHING BACK ON GIFTED / BARTER -->
+        <div class="bg-zinc-900/60 border border-zinc-800 rounded-xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-              <span class="text-xs font-bold text-amber-400">🛡️ Tolak Barter / Gifted Collab Secara Elegan</span>
-            </div>
-            <button onclick="copyToClipboard('script-anti-barter')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1 border border-slate-700">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+            <span class="text-xs font-medium text-white">3. Pushing Back on "Gifted / Barter" Collaborations</span>
+            <button onclick="copyToClipboard('script-gifted')" class="text-[11px] font-mono px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center space-x-1 border border-zinc-700/80 transition">
+              <i data-lucide="copy" class="w-3 h-3"></i> <span>Copy</span>
             </button>
           </div>
-          <textarea id="script-anti-barter" rows="11" readonly class="w-full bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 font-sans leading-relaxed focus:outline-none"></textarea>
+          <textarea id="script-gifted" rows="11" readonly class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-xs text-zinc-300 font-mono leading-relaxed focus:outline-none"></textarea>
         </div>
 
-        <!-- SCRIPT 4: EDUKASI HAK IKLAN / PAID ADS -->
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <!-- SCRIPT 4: EDUCATING ON PAID MEDIA RIGHTS -->
+        <div class="bg-zinc-900/60 border border-zinc-800 rounded-xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-              <span class="text-xs font-bold text-emerald-400">💡 Edukasi Biaya Paid Ads Rights</span>
-            </div>
-            <button onclick="copyToClipboard('script-paid-rights')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1 border border-slate-700">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+            <span class="text-xs font-medium text-white">4. Explaining Commercial Paid Ad Rights Value</span>
+            <button onclick="copyToClipboard('script-usage')" class="text-[11px] font-mono px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center space-x-1 border border-zinc-700/80 transition">
+              <i data-lucide="copy" class="w-3 h-3"></i> <span>Copy</span>
             </button>
           </div>
-          <textarea id="script-paid-rights" rows="11" readonly class="w-full bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 font-sans leading-relaxed focus:outline-none"></textarea>
+          <textarea id="script-usage" rows="11" readonly class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-xs text-zinc-300 font-mono leading-relaxed focus:outline-none"></textarea>
         </div>
 
       </div>
 
     </div>
 
-    <!-- ==================== TAB 4: BENCHMARK DATABASE ==================== -->
-    <div id="view-benchmark" class="tab-view hidden space-y-8">
+    <!-- ==================== VIEW 4: BENCHMARK MATRIX ==================== -->
+    <div id="view-benchmarks" class="tab-view hidden space-y-6">
       
-      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
-        <h2 class="text-xl font-extrabold text-white">Database Base Price UGC Global & Regional</h2>
-        <p class="text-xs text-slate-400 mt-1">
-          Rangkuman standar industri per level skill, cakupan kerja, dan hak pakai di seluruh dunia.
-        </p>
+      <div class="flex items-center justify-between border-b border-zinc-800/80 pb-4">
+        <div>
+          <h2 class="text-base font-semibold text-white">Global & Regional UGC Base Pricing Index</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Verified industry standard baseline fees for 1 finished short-form video (15–60s) before paid media usage rights.</p>
+        </div>
       </div>
 
-      <!-- TABLE 1: REGIONAL BASE PRICE COMPARISON -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 overflow-x-auto space-y-4">
-        <h3 class="font-bold text-sm text-brand-300 uppercase tracking-wider">1. Tarif Dasar 1 Video Jadi (9:16, 15–60 Detik, Organik)</h3>
+      <!-- TABLE 1: REGIONAL TIERS -->
+      <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-5 overflow-x-auto space-y-3">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">1. Single Video Deliverable Baseline (Organic Posting)</span>
         <table class="w-full text-xs text-left">
           <thead>
-            <tr class="border-b border-slate-800 text-slate-400 uppercase text-[10px]">
-              <th class="py-2.5">Wilayah Pasar</th>
-              <th class="py-2.5">Pemula</th>
-              <th class="py-2.5">Menengah</th>
+            <tr class="border-b border-zinc-800 text-[10px] font-mono uppercase text-zinc-500">
+              <th class="py-2.5">Territory / Market</th>
+              <th class="py-2.5">Emerging</th>
+              <th class="py-2.5">Established</th>
               <th class="py-2.5">Direct Response Pro</th>
-              <th class="py-2.5">Elite / Niche Pro</th>
+              <th class="py-2.5">Elite Category Lead</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-800 text-slate-300">
+          <tbody class="divide-y divide-zinc-900 text-zinc-300 font-mono">
             <tr>
-              <td class="py-3 font-semibold text-white">🇺🇸 🇬🇧 🇦🇺 Global Tier 1 (US/UK/CA/AU)</td>
-              <td class="py-3 font-mono">$100 – $150</td>
-              <td class="py-3 font-mono">$150 – $300</td>
-              <td class="py-3 font-mono">$300 – $600</td>
-              <td class="py-3 font-mono text-emerald-400">$600 – $1,200+</td>
+              <td class="py-3 font-sans font-medium text-white">Tier 1: North America & Commonwealth (US, UK, CA, AU)</td>
+              <td class="py-3">$100 – $150</td>
+              <td class="py-3 text-zinc-100">$150 – $300</td>
+              <td class="py-3 text-white font-medium">$300 – $600</td>
+              <td class="py-3 text-white font-semibold">$600 – $1,200+</td>
             </tr>
             <tr>
-              <td class="py-3 font-semibold text-white">🇪🇺 🇦🇪 Global Tier 2 (Eropa Barat, UAE/GCC)</td>
-              <td class="py-3 font-mono">$80 – $120</td>
-              <td class="py-3 font-mono">$130 – $250</td>
-              <td class="py-3 font-mono">$250 – $500</td>
-              <td class="py-3 font-mono text-emerald-400">$500 – $1,000+</td>
+              <td class="py-3 font-sans font-medium text-white">Tier 2: Western Europe & GCC (DE, FR, NL, UAE)</td>
+              <td class="py-3">€80 – €120</td>
+              <td class="py-3 text-zinc-100">€130 – €250</td>
+              <td class="py-3 text-white font-medium">€250 – €500</td>
+              <td class="py-3 text-white font-semibold">€500 – €1,000+</td>
             </tr>
             <tr>
-              <td class="py-3 font-semibold text-white">🇸🇬 Singapura (SEA Hub)</td>
-              <td class="py-3 font-mono">SGD 120 – 180</td>
-              <td class="py-3 font-mono">SGD 200 – 400</td>
-              <td class="py-3 font-mono">SGD 400 – 800</td>
-              <td class="py-3 font-mono text-emerald-400">SGD 800 – 1,500+</td>
+              <td class="py-3 font-sans font-medium text-white">Singapore & APAC Hub (SG)</td>
+              <td class="py-3">S$120 – S$180</td>
+              <td class="py-3 text-zinc-100">S$200 – S$400</td>
+              <td class="py-3 text-white font-medium">S$400 – S$800</td>
+              <td class="py-3 text-white font-semibold">S$800 – S$1,500+</td>
             </tr>
             <tr>
-              <td class="py-3 font-semibold text-white">🇲🇾 🇵🇭 🇹🇭 SEA Emerging (MY, PH, TH)</td>
-              <td class="py-3 font-mono">$30 – $50</td>
-              <td class="py-3 font-mono">$60 – $120</td>
-              <td class="py-3 font-mono">$130 – $250</td>
-              <td class="py-3 font-mono text-emerald-400">$250 – $500+</td>
+              <td class="py-3 font-sans font-medium text-white">Southeast Asia Emerging (MY, PH, TH, VN)</td>
+              <td class="py-3">$30 – $50</td>
+              <td class="py-3 text-zinc-100">$60 – $120</td>
+              <td class="py-3 text-white font-medium">$130 – $250</td>
+              <td class="py-3 text-white font-semibold">$250 – $500+</td>
             </tr>
-            <tr class="bg-brand-950/20">
-              <td class="py-3 font-bold text-brand-300">🇮🇩 Indonesia (Pasar Lokal)</td>
-              <td class="py-3 font-mono font-semibold text-slate-200">Rp 150rb – 350rb</td>
-              <td class="py-3 font-mono font-semibold text-slate-200">Rp 400rb – 850rb</td>
-              <td class="py-3 font-mono font-semibold text-emerald-400">Rp 900rb – 2,5jt</td>
-              <td class="py-3 font-mono font-semibold text-purple-400">Rp 2,5jt – 5jt+</td>
+            <tr>
+              <td class="py-3 font-sans font-medium text-white">Indonesia Domestic Market</td>
+              <td class="py-3">Rp 150k – 350k</td>
+              <td class="py-3 text-zinc-100">Rp 400k – 850k</td>
+              <td class="py-3 text-white font-medium">Rp 900k – 2.5m</td>
+              <td class="py-3 text-white font-semibold">Rp 2.5m – 5m+</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <!-- TABLE 2: ADD-ONS & LICENSING RULES -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- TABLE 2: LICENSING & ADD-ONS GUIDANCE -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
-          <h3 class="font-bold text-sm text-brand-300 uppercase tracking-wider">2. Standar Royalti Paid Ads (Usage Rights)</h3>
-          <ul class="text-xs space-y-2.5 text-slate-300">
-            <li class="flex justify-between border-b border-slate-800 pb-1.5">
-              <span>Organik (Hanya di akun brand)</span>
-              <span class="font-mono font-semibold text-slate-400">Termasuk (0%)</span>
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-5 space-y-3">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">2. Commercial Usage Rights Matrix</span>
+          <ul class="text-xs space-y-2 text-zinc-300">
+            <li class="flex justify-between border-b border-zinc-900 pb-1.5 font-mono">
+              <span class="font-sans">Organic Profile Only</span>
+              <span class="text-zinc-500">Included (0%)</span>
             </li>
-            <li class="flex justify-between border-b border-slate-800 pb-1.5">
-              <span>Paid Ads 30 Hari</span>
-              <span class="font-mono font-semibold text-emerald-400">+30% s.d +50% Base</span>
+            <li class="flex justify-between border-b border-zinc-900 pb-1.5 font-mono">
+              <span class="font-sans">Paid Media (30 Days)</span>
+              <span class="text-zinc-200 font-medium">+30% – 50% Base</span>
             </li>
-            <li class="flex justify-between border-b border-slate-800 pb-1.5">
-              <span>Paid Ads 60 Hari</span>
-              <span class="font-mono font-semibold text-emerald-400">+50% s.d +80% Base</span>
+            <li class="flex justify-between border-b border-zinc-900 pb-1.5 font-mono">
+              <span class="font-sans">Paid Media (60 Days)</span>
+              <span class="text-zinc-200 font-medium">+50% – 80% Base</span>
             </li>
-            <li class="flex justify-between border-b border-slate-800 pb-1.5">
-              <span>Paid Ads 90 Hari</span>
-              <span class="font-mono font-semibold text-emerald-400">+80% s.d +100% Base</span>
+            <li class="flex justify-between border-b border-zinc-900 pb-1.5 font-mono">
+              <span class="font-sans">Paid Media (90 Days Standard)</span>
+              <span class="text-zinc-100 font-semibold">+80% – 100% Base</span>
             </li>
-            <li class="flex justify-between border-b border-slate-800 pb-1.5">
-              <span>Paid Ads 1 Tahun</span>
-              <span class="font-mono font-semibold text-purple-400">+150% s.d +200% Base</span>
+            <li class="flex justify-between border-b border-zinc-900 pb-1.5 font-mono">
+              <span class="font-sans">Paid Media (1 Full Year)</span>
+              <span class="text-white font-semibold">+150% – 200% Base</span>
             </li>
-            <li class="flex justify-between">
-              <span>Perpetual Buyout (Selamanya)</span>
-              <span class="font-mono font-semibold text-purple-400">+200% s.d +400% (Min $500+)</span>
+            <li class="flex justify-between font-mono">
+              <span class="font-sans">Perpetual Commercial Buyout</span>
+              <span class="text-white font-semibold">+200% – 400% (min $500+)</span>
             </li>
           </ul>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
-          <h3 class="font-bold text-sm text-brand-300 uppercase tracking-wider">3. Add-ons Populer & Ketentuan</h3>
-          <ul class="text-xs space-y-2.5 text-slate-300">
-            <li class="flex justify-between border-b border-slate-800 pb-1.5">
-              <span>Variasi Hook Ekstra</span>
-              <span class="font-mono font-semibold text-emerald-400">+20% – 30% per hook</span>
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-5 space-y-3">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">3. Standard Industry Add-ons</span>
+          <ul class="text-xs space-y-2 text-zinc-300">
+            <li class="flex justify-between border-b border-zinc-900 pb-1.5 font-mono">
+              <span class="font-sans">Extra Hook Variations</span>
+              <span class="text-zinc-200 font-medium">+20% – 30% per hook</span>
             </li>
-            <li class="flex justify-between border-b border-slate-800 pb-1.5">
-              <span>Raw Footage (Semua klip mentah)</span>
-              <span class="font-mono font-semibold text-emerald-400">+30% – 50% Base Fee</span>
+            <li class="flex justify-between border-b border-zinc-900 pb-1.5 font-mono">
+              <span class="font-sans">Raw B-roll & Footage Handover</span>
+              <span class="text-zinc-200 font-medium">+30% – 50% Base</span>
             </li>
-            <li class="flex justify-between border-b border-slate-800 pb-1.5">
-              <span>Foto Statis UGC</span>
-              <span class="font-mono font-semibold text-slate-200">Rp 50rb–150rb ($25–$60)</span>
+            <li class="flex justify-between border-b border-zinc-900 pb-1.5 font-mono">
+              <span class="font-sans">Whitelisting / Spark Ads Token</span>
+              <span class="text-zinc-200 font-medium">$50 – $150 / 30 days</span>
             </li>
-            <li class="flex justify-between border-b border-slate-800 pb-1.5">
-              <span>Whitelisting / Spark Ads Access</span>
-              <span class="font-mono font-semibold text-emerald-400">Rp 200rb–600rb / 30 hr</span>
+            <li class="flex justify-between border-b border-zinc-900 pb-1.5 font-mono">
+              <span class="font-sans">Static High-Res Lifestyle Photo</span>
+              <span class="text-zinc-200 font-medium">$25 – $60 / photo</span>
             </li>
-            <li class="flex justify-between">
-              <span>Rush Order Prioritas (&lt; 48 Jam)</span>
-              <span class="font-mono font-semibold text-amber-400">+30% s.d +50% Total</span>
+            <li class="flex justify-between font-mono">
+              <span class="font-sans">Expedited Delivery (&lt; 48h)</span>
+              <span class="text-zinc-200 font-medium">+30% – 50% Total</span>
             </li>
           </ul>
         </div>
@@ -822,48 +848,50 @@
 
   </main>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-6 right-6 bg-brand-600 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center space-x-2 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
-    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-    <span id="toast-message">Teks berhasil disalin!</span>
+  <!-- REFINED TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-zinc-900 text-zinc-100 border border-zinc-700/80 px-4 py-2.5 rounded-lg shadow-xl text-xs font-mono flex items-center space-x-2 transform translate-y-20 opacity-0 transition-all duration-200 z-50">
+    <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+    <span id="toast-message">Copied to clipboard</span>
   </div>
 
-  <!-- JAVASCRIPT CALCULATION & INTERACTIVE ENGINE -->
+  <!-- JAVASCRIPT VALUATION LOGIC -->
   <script>
-    // App State
-    let currentCurrency = 'IDR';
+    // State Architecture
+    let currentCurrency = 'USD';
     let currentSkill = 'intermediate';
     let videoCount = 1;
     let hookCount = 0;
     let ctaCount = 0;
     let photoCount = 0;
 
-    // Exchange Rates (Fixed base reference: 1 USD = 16,000 IDR, 1 SGD = 12,000 IDR)
-    const RATES = {
-      IDR: 1,
-      USD: 16000,
-      SGD: 12000
+    // Currency Multipliers relative to USD Base (1 USD = reference)
+    const CURRENCY_DATA = {
+      USD: { symbol: '$', rate: 1.0, isPrefix: true },
+      EUR: { symbol: '€', rate: 0.92, isPrefix: true },
+      GBP: { symbol: '£', rate: 0.79, isPrefix: true },
+      SGD: { symbol: 'S$', rate: 1.34, isPrefix: true },
+      IDR: { symbol: 'Rp ', rate: 16000, isPrefix: true }
     };
 
-    // Skill Multipliers
-    const SKILL_MULTIPLIERS = {
+    // Skill Tier Weights
+    const SKILL_TIERS = {
       beginner: 0.6,
       intermediate: 1.0,
       advanced: 2.2,
-      elite: 4.5
+      elite: 4.2
     };
 
-    // Region Base Fee in IDR for 1 video intermediate
-    const REGION_BASE_IDR = {
-      id: 600000,
-      sea_emerging: 1200000,
-      sg: 3600000,
-      tier2: 4500000,
-      tier1: 6400000
+    // Regional Base Rates (USD standard for 1 video intermediate)
+    const REGION_BASE_USD = {
+      tier1: 250,        // US, UK, CA, AU
+      tier2: 200,        // Western Europe & GCC
+      sg: 220,           // Singapore
+      sea_emerging: 90,  // MY, PH, TH
+      id: 45             // Indonesia domestic (~Rp 700k)
     };
 
     // Usage Rights Multipliers
-    const USAGE_MULTIPLIERS = {
+    const USAGE_WEIGHTS = {
       organic: 0.0,
       '30days': 0.35,
       '60days': 0.65,
@@ -872,36 +900,37 @@
       buyout: 2.50
     };
 
-    // Calculation Results Cache
-    let lastCalc = {
-      baseFee: 0,
-      creativeFee: 0,
-      hookCtaFee: 0,
-      addonsFee: 0,
-      licensingFee: 0,
-      rushFee: 0,
-      totalRecommended: 0,
-      totalMin: 0,
-      totalMax: 0,
-      regionName: '',
-      usageName: ''
+    // Cached Valuation
+    let valuation = {
+      baseFeeUSD: 250,
+      creativeFeeUSD: 250,
+      hookCtaFeeUSD: 0,
+      addonsFeeUSD: 0,
+      licensingFeeUSD: 0,
+      rushFeeUSD: 0,
+      totalUSD: 250,
+      totalMinUSD: 212.5,
+      totalMaxUSD: 312.5,
+      regionLabel: 'Tier 1 US/UK',
+      usageLabel: 'Organic Only'
     };
 
-    // Initialize
+    // Init Lifecycle
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
-      loadFromStorage();
+      loadStorage();
       calculateRate();
     });
 
     function setCurrency(curr) {
       currentCurrency = curr;
-      document.querySelectorAll('#curr-idr, #curr-usd, #curr-sgd').forEach(el => {
-        el.className = 'px-2.5 py-1 rounded-md transition-all text-slate-400 hover:text-white';
+      ['usd', 'eur', 'gbp', 'sgd', 'idr'].forEach(code => {
+        const el = document.getElementById(`curr-${code}`);
+        if (el) el.className = 'px-2.5 py-1 rounded-md transition-all text-zinc-400 hover:text-white';
       });
       const activeBtn = document.getElementById(`curr-${curr.toLowerCase()}`);
       if (activeBtn) {
-        activeBtn.className = 'px-2.5 py-1 rounded-md transition-all bg-brand-600 text-white shadow';
+        activeBtn.className = 'px-2.5 py-1 rounded-md transition-all bg-zinc-800 text-white shadow-sm';
       }
       calculateRate();
     }
@@ -909,58 +938,58 @@
     function setSkillTier(tier) {
       currentSkill = tier;
       document.querySelectorAll('.skill-btn').forEach(btn => {
-        btn.className = 'skill-btn p-3 rounded-xl border border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-left transition-all';
+        btn.className = 'skill-btn p-3 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-850 text-left transition';
       });
       const selected = document.getElementById(`skill-${tier}`);
       if (selected) {
-        selected.className = 'skill-btn p-3 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-left transition-all';
+        selected.className = 'skill-btn p-3 rounded-lg border border-white bg-zinc-800 text-left transition';
       }
       calculateRate();
     }
 
-    function changeQuantity(field, delta) {
-      if (field === 'videoCount') {
-        videoCount = Math.max(1, Math.min(20, videoCount + delta));
+    function changeQuantity(type, delta) {
+      if (type === 'videoCount') {
+        videoCount = Math.max(1, Math.min(25, videoCount + delta));
         document.getElementById('videoCountDisplay').innerText = videoCount;
-      } else if (field === 'hookCount') {
-        hookCount = Math.max(0, Math.min(10, hookCount + delta));
+      } else if (type === 'hookCount') {
+        hookCount = Math.max(0, Math.min(15, hookCount + delta));
         document.getElementById('hookCountDisplay').innerText = hookCount;
-      } else if (field === 'ctaCount') {
-        ctaCount = Math.max(0, Math.min(10, ctaCount + delta));
+      } else if (type === 'ctaCount') {
+        ctaCount = Math.max(0, Math.min(15, ctaCount + delta));
         document.getElementById('ctaCountDisplay').innerText = ctaCount;
-      } else if (field === 'photoCount') {
-        photoCount = Math.max(0, Math.min(20, photoCount + delta));
+      } else if (type === 'photoCount') {
+        photoCount = Math.max(0, Math.min(30, photoCount + delta));
         document.getElementById('photoCountDisplay').innerText = photoCount;
       }
       calculateRate();
     }
 
-    function formatMoney(amountInIDR, currency = currentCurrency) {
-      if (currency === 'IDR') {
-        return 'Rp ' + Math.round(amountInIDR).toLocaleString('id-ID');
-      } else if (currency === 'USD') {
-        const val = amountInIDR / RATES.USD;
-        return '$' + (val >= 100 ? Math.round(val) : val.toFixed(1)).toLocaleString('en-US');
-      } else if (currency === 'SGD') {
-        const val = amountInIDR / RATES.SGD;
-        return 'S$' + (val >= 100 ? Math.round(val) : val.toFixed(1)).toLocaleString('en-US');
+    function formatCurrency(amountUSD) {
+      const c = CURRENCY_DATA[currentCurrency] || CURRENCY_DATA.USD;
+      const converted = amountUSD * c.rate;
+      
+      if (currentCurrency === 'IDR') {
+        return c.symbol + Math.round(converted).toLocaleString('id-ID');
+      } else if (currentCurrency === 'USD' || currentCurrency === 'EUR' || currentCurrency === 'GBP') {
+        return c.symbol + (converted >= 1000 ? Math.round(converted).toLocaleString('en-US') : converted.toFixed(0));
+      } else {
+        return c.symbol + Math.round(converted).toLocaleString('en-US');
       }
-      return 'Rp ' + Math.round(amountInIDR);
     }
 
     function calculateRate() {
       const region = document.getElementById('market-region').value;
-      const baseRegionIDR = REGION_BASE_IDR[region] || 600000;
-      const skillMultiplier = SKILL_MULTIPLIERS[currentSkill] || 1.0;
+      const baseUSD = REGION_BASE_USD[region] || 250;
+      const skillWeight = SKILL_TIERS[currentSkill] || 1.0;
 
-      // 1 Video base price
-      const singleVideoBase = baseRegionIDR * skillMultiplier;
-      const totalCreativeFee = singleVideoBase * videoCount;
+      // Single Video Base
+      const singleVideoUSD = baseUSD * skillWeight;
+      const totalCreativeUSD = singleVideoUSD * videoCount;
 
-      // Hooks and CTAs
-      const hookFeePerUnit = singleVideoBase * 0.25;
-      const ctaFeePerUnit = singleVideoBase * 0.15;
-      const totalHookCtaFee = (hookCount * hookFeePerUnit) + (ctaCount * ctaFeePerUnit);
+      // Iterations (Hooks & CTAs)
+      const hookRateUSD = singleVideoUSD * 0.25;
+      const ctaRateUSD = singleVideoUSD * 0.15;
+      const totalHookCtaUSD = (hookCount * hookRateUSD) + (ctaCount * ctaRateUSD);
 
       // Add-ons
       const hasRaw = document.getElementById('addon-raw').checked;
@@ -968,112 +997,121 @@
       const hasWhitelisting = document.getElementById('addon-whitelisting').checked;
       const isRush = document.getElementById('addon-rush').checked;
 
-      let addonsTotal = 0;
-      if (hasRaw) addonsTotal += (totalCreativeFee * 0.40);
+      let addonsUSD = 0;
+      if (hasRaw) addonsUSD += (totalCreativeUSD * 0.40);
       if (hasScript) {
-        const scriptFee = Math.max(150000, singleVideoBase * 0.25);
-        addonsTotal += (scriptFee * videoCount);
+        const scriptFee = Math.max(40, singleVideoUSD * 0.25);
+        addonsUSD += (scriptFee * videoCount);
       }
       if (hasWhitelisting) {
-        const whiteFee = Math.max(250000, singleVideoBase * 0.35);
-        addonsTotal += (whiteFee * videoCount);
+        const whiteFee = Math.max(50, singleVideoUSD * 0.35);
+        addonsUSD += (whiteFee * videoCount);
       }
       if (photoCount > 0) {
-        const photoUnit = Math.max(75000, singleVideoBase * 0.15);
-        addonsTotal += (photoUnit * photoCount);
+        const photoUnit = Math.max(25, singleVideoUSD * 0.15);
+        addonsUSD += (photoUnit * photoCount);
       }
 
       // Usage Rights
       const usageEl = document.querySelector('input[name="usage"]:checked');
       const usageVal = usageEl ? usageEl.value : 'organic';
-      const usageMultiplier = USAGE_MULTIPLIERS[usageVal] || 0.0;
-      const licensingFee = (totalCreativeFee + totalHookCtaFee) * usageMultiplier;
+      const usageWeight = USAGE_WEIGHTS[usageVal] || 0.0;
+      const licensingUSD = (totalCreativeUSD + totalHookCtaUSD) * usageWeight;
 
-      // Subtotal before rush
-      const subtotalPreRush = totalCreativeFee + totalHookCtaFee + addonsTotal + licensingFee;
-      const rushFee = isRush ? (subtotalPreRush * 0.35) : 0;
-      const grandTotal = subtotalPreRush + rushFee;
+      // Subtotal & Rush
+      const subtotalPreRushUSD = totalCreativeUSD + totalHookCtaUSD + addonsUSD + licensingUSD;
+      const rushUSD = isRush ? (subtotalPreRushUSD * 0.35) : 0;
+      const grandTotalUSD = subtotalPreRushUSD + rushUSD;
 
-      // Range
-      const totalMin = grandTotal * 0.85;
-      const totalMax = grandTotal * 1.25;
+      // Corridor
+      const minUSD = grandTotalUSD * 0.85;
+      const maxUSD = grandTotalUSD * 1.25;
 
-      // Cache
-      lastCalc = {
-        baseFee: singleVideoBase,
-        creativeFee: totalCreativeFee,
-        hookCtaFee: totalHookCtaFee,
-        addonsFee: addonsTotal,
-        licensingFee: licensingFee,
-        rushFee: rushFee,
-        totalRecommended: grandTotal,
-        totalMin: totalMin,
-        totalMax: totalMax,
-        regionName: document.getElementById('market-region').options[document.getElementById('market-region').selectedIndex].text,
-        usageName: usageVal === 'organic' ? 'Organik Saja (No Ads)' : `Paid Ads (${usageVal})`
+      const usageLabels = {
+        organic: 'Organic Only',
+        '30days': 'Paid Media (30 Days)',
+        '60days': 'Paid Media (60 Days)',
+        '90days': 'Paid Media (90 Days Standard)',
+        '365days': 'Paid Media (1 Year)',
+        buyout: 'Perpetual Buyout'
       };
 
-      // Update UI displays
-      document.getElementById('recommended-price').innerText = formatMoney(grandTotal);
-      document.getElementById('min-price').innerText = formatMoney(totalMin);
-      document.getElementById('max-price').innerText = formatMoney(totalMax);
+      const regionLabels = {
+        tier1: 'Tier 1 US/UK/CA/AU',
+        tier2: 'Tier 2 Western Europe/GCC',
+        sg: 'Singapore APAC Hub',
+        sea_emerging: 'SEA Emerging',
+        id: 'Indonesia Domestic'
+      };
+
+      valuation = {
+        baseFeeUSD: singleVideoUSD,
+        creativeFeeUSD: totalCreativeUSD,
+        hookCtaFeeUSD: totalHookCtaUSD,
+        addonsFeeUSD: addonsUSD,
+        licensingFeeUSD: licensingUSD,
+        rushFeeUSD: rushUSD,
+        totalUSD: grandTotalUSD,
+        totalMinUSD: minUSD,
+        totalMaxUSD: maxUSD,
+        regionLabel: regionLabels[region] || 'Global',
+        usageLabel: usageLabels[usageVal] || 'Organic'
+      };
+
+      // Update UI Elements
+      document.getElementById('recommended-price').innerText = formatCurrency(grandTotalUSD);
+      document.getElementById('min-price').innerText = formatCurrency(minUSD);
+      document.getElementById('max-price').innerText = formatCurrency(maxUSD);
 
       document.getElementById('summary-video-count').innerText = videoCount;
-      document.getElementById('summary-creative-fee').innerText = formatMoney(totalCreativeFee);
-
-      document.getElementById('summary-hook-cta-count').innerText = hookCount + ctaCount;
-      document.getElementById('summary-hook-cta-fee').innerText = formatMoney(totalHookCtaFee);
-
-      document.getElementById('summary-addons-fee').innerText = formatMoney(addonsTotal);
-
-      document.getElementById('summary-usage-name').innerText = lastCalc.usageName;
-      document.getElementById('summary-licensing-fee').innerText = formatMoney(licensingFee);
+      document.getElementById('summary-creative-fee').innerText = formatCurrency(totalCreativeUSD);
+      document.getElementById('summary-hook-cta-fee').innerText = formatCurrency(totalHookCtaUSD);
+      document.getElementById('summary-addons-fee').innerText = formatCurrency(addonsUSD);
+      document.getElementById('summary-usage-name').innerText = valuation.usageLabel;
+      document.getElementById('summary-licensing-fee').innerText = formatCurrency(licensingUSD);
 
       const rushRow = document.getElementById('summary-rush-row');
       if (isRush) {
         rushRow.classList.remove('hidden');
-        document.getElementById('summary-rush-fee').innerText = formatMoney(rushFee);
+        document.getElementById('summary-rush-fee').innerText = formatCurrency(rushUSD);
       } else {
         rushRow.classList.add('hidden');
       }
 
-      // Market Badge
-      const shortRegionNames = { id: 'Indonesia', sea_emerging: 'SEA Emerging', sg: 'Singapore (SGD)', tier2: 'Tier 2 Europe/GCC', tier1: 'Global Tier 1 (US/UK)' };
-      document.getElementById('market-badge').innerText = shortRegionNames[region] || 'Indonesia';
+      document.getElementById('market-badge').innerText = valuation.regionLabel;
 
-      // Dynamic Advisory Message
-      updateAdvisory(currentSkill, usageVal, hookCount, grandTotal);
+      // Smart Advisory Content
+      updateAdvisoryText(usageVal, hookCount, grandTotalUSD);
 
-      // Auto update Rate Card & Pitch Scripts
+      // Re-render Quote Document & Scripts
       updateRateCardView();
-      updatePitchScripts();
+      updateScripts();
     }
 
-    function updateAdvisory(skill, usage, hooks, total) {
-      let advice = "";
+    function updateAdvisoryText(usage, hooks, totalUSD) {
+      const advEl = document.getElementById('advisory-text');
       if (usage === 'organic') {
-        advice = "💡 <strong>Tips Pro:</strong> Brand belum memesan Paid Ads Rights. Selalu tanyakan apakah video akan dijadikan Meta Ads / TikTok Ads. Lisensi iklan 30–90 hari bisa menambah penghasilanmu hingga 35%–90%!";
+        advEl.innerHTML = "<strong>Opportunity:</strong> Client selected organic distribution only. Ask if they intend to run Spark Ads or Meta Ads Manager campaigns. A 30–90 day paid licensing window yields an additional 35%–90% revenue.";
       } else if (hooks === 0) {
-        advice = "💡 <strong>Peluang Upsell:</strong> Brand sangat menyukai variasi Hook untuk A/B testing algoritma TikTok/Reels. Tawarkan ekstra 2–3 variasi hook untuk meningkatkan konversi iklan mereka!";
-      } else if (skill === 'beginner' && total > 1000000) {
-        advice = "✨ <strong>Portofolio Booster:</strong> Nilai ini sangat solid untuk level pemula. Pastikan pencahayaan terang dan audio jernih tanpa gema agar brand puas dan melakukan *repeat order*!";
+        advEl.innerHTML = "<strong>Creative Optimization:</strong> Performance buyers iterate on creative hooks weekly. Pitching a 3-hook testing package increases your invoice value while maximizing their ad ROAS.";
+      } else if (totalUSD > 1500) {
+        advEl.innerHTML = "<strong>Enterprise Structure:</strong> For scopes over $1,500, offer a 15% concession if they convert to a 3-month recurring retainer (e.g. 4 videos/month) to guarantee predictable recurring cashflow.";
       } else {
-        advice = "🚀 <strong>Strategi Retainer:</strong> Tawarkan diskon 15% jika brand bersedia menandatangani kontrak retainer bulanan (misal 4 video per bulan selama 3 bulan) demi *cashflow* pasti.";
+        advEl.innerHTML = "<strong>Market Standard:</strong> This quote aligns directly with verified Q4 direct-response agency benchmarks. Ensure clear lighting, crisp lavalier audio, and rapid initial 3s hook execution.";
       }
-      document.getElementById('advisory-text').innerHTML = advice;
     }
 
     function switchTab(tabId) {
       document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
       document.querySelectorAll('.nav-tab').forEach(tab => {
-        tab.className = 'nav-tab py-3 px-3 font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2 whitespace-nowrap';
+        tab.className = 'nav-tab py-2.5 font-medium border-b border-transparent text-zinc-400 hover:text-zinc-200 flex items-center space-x-2 whitespace-nowrap transition-colors';
       });
 
       const activeView = document.getElementById(`view-${tabId}`);
       const activeTab = document.getElementById(`tab-${tabId}`);
       if (activeView) activeView.classList.remove('hidden');
       if (activeTab) {
-        activeTab.className = 'nav-tab py-3 px-3 font-semibold border-b-2 border-brand-500 text-white flex items-center space-x-2 whitespace-nowrap';
+        activeTab.className = 'nav-tab py-2.5 font-medium border-b border-white text-white flex items-center space-x-2 whitespace-nowrap transition-colors';
       }
       lucide.createIcons();
     }
@@ -1085,21 +1123,21 @@
 
     function transferToPitch() {
       switchTab('scripts');
-      updatePitchScripts();
+      updateScripts();
     }
 
     function updateRateCardView() {
-      const cName = document.getElementById('input-creator-name').value || 'UGC Creator Pro';
-      const cHandle = document.getElementById('input-creator-handle').value || '@ugc.creator';
-      const cPort = document.getElementById('input-creator-portfolio').value || 'bento.me/myportfolio';
-      const cBank = document.getElementById('input-creator-bank').value || 'BCA / PayPal';
+      const cName = document.getElementById('input-creator-name').value || 'Alex Rivera Media';
+      const cHandle = document.getElementById('input-creator-handle').value || '@alexrivera.ugc';
+      const cPort = document.getElementById('input-creator-portfolio').value || 'bento.me/alexrivera';
+      const cBank = document.getElementById('input-creator-bank').value || 'Wise / Wire Transfer';
 
-      const bName = document.getElementById('input-client-name').value || 'Brand Client';
-      const bTitle = document.getElementById('input-project-title').value || 'UGC Campaign';
-      const bValid = document.getElementById('input-quote-validity').value || '14 Hari';
+      const bName = document.getElementById('input-client-name').value || 'Lumina Skin Co.';
+      const bTitle = document.getElementById('input-project-title').value || 'Paid Meta Campaign';
+      const bValid = document.getElementById('input-quote-validity').value || '14 Days';
       const discountPct = parseFloat(document.getElementById('input-discount-percent').value) || 0;
 
-      // Sync texts
+      // Sync DOM
       document.getElementById('doc-creator-name').innerText = cName;
       document.getElementById('doc-creator-handle').innerText = cHandle;
       document.getElementById('doc-creator-portfolio').innerText = cPort;
@@ -1108,162 +1146,160 @@
       document.getElementById('doc-client-name').innerText = bName;
       document.getElementById('doc-project-title').innerText = bTitle;
       document.getElementById('doc-quote-valid').innerText = bValid;
-      document.getElementById('doc-tier-market').innerText = `${currentSkill.toUpperCase()} • ${lastCalc.regionName}`;
-      document.getElementById('doc-terms-usage').innerText = lastCalc.usageName;
+      document.getElementById('doc-tier-market').innerText = `${currentSkill.toUpperCase()} • ${valuation.regionLabel}`;
+      document.getElementById('doc-terms-usage').innerText = valuation.usageLabel;
 
-      // Table items
+      // Table Generation
       const tbody = document.getElementById('doc-table-body');
       tbody.innerHTML = '';
 
-      let rows = [];
-      rows.push({
-        desc: `Video Utama 9:16 (15–60 Detik, Full HD/4K, Edited)`,
+      let items = [];
+      items.push({
+        desc: `Core Vertical Video (9:16, 15–60s, Native Pacing & Captions)`,
         qty: videoCount,
-        unit: formatMoney(lastCalc.baseFee),
-        subtotal: formatMoney(lastCalc.creativeFee)
+        unit: formatCurrency(valuation.baseFeeUSD),
+        subtotal: formatCurrency(valuation.creativeFeeUSD)
       });
 
       if (hookCount > 0) {
-        const hookUnit = lastCalc.baseFee * 0.25;
-        rows.push({
-          desc: `Variasi Hook Tambahan (3–5 detik awal untuk A/B testing)`,
+        const hookUnitUSD = valuation.baseFeeUSD * 0.25;
+        items.push({
+          desc: `Additional 3–5s Opening Hook Variations (Creative A/B Testing)`,
           qty: hookCount,
-          unit: formatMoney(hookUnit),
-          subtotal: formatMoney(hookUnit * hookCount)
+          unit: formatCurrency(hookUnitUSD),
+          subtotal: formatCurrency(hookUnitUSD * hookCount)
         });
       }
 
       if (ctaCount > 0) {
-        const ctaUnit = lastCalc.baseFee * 0.15;
-        rows.push({
-          desc: `Variasi Call-To-Action (CTA) Ekstra`,
+        const ctaUnitUSD = valuation.baseFeeUSD * 0.15;
+        items.push({
+          desc: `Alternative Call-to-Action (CTA) Endings`,
           qty: ctaCount,
-          unit: formatMoney(ctaUnit),
-          subtotal: formatMoney(ctaUnit * ctaCount)
+          unit: formatCurrency(ctaUnitUSD),
+          subtotal: formatCurrency(ctaUnitUSD * ctaCount)
         });
       }
 
       if (document.getElementById('addon-raw').checked) {
-        rows.push({
-          desc: `Raw Footage License (Semua klip mentah tanpa edit)`,
+        items.push({
+          desc: `Raw B-Roll & Footage Handover (Internal Client Edit Rights)`,
           qty: 1,
-          unit: formatMoney(lastCalc.creativeFee * 0.40),
-          subtotal: formatMoney(lastCalc.creativeFee * 0.40)
+          unit: formatCurrency(valuation.creativeFeeUSD * 0.40),
+          subtotal: formatCurrency(valuation.creativeFeeUSD * 0.40)
         });
       }
 
       if (document.getElementById('addon-script').checked) {
-        const scriptUnit = Math.max(150000, lastCalc.baseFee * 0.25);
-        rows.push({
-          desc: `Scriptwriting & Creative Concepting Mandiri`,
+        const scriptUnitUSD = Math.max(40, valuation.baseFeeUSD * 0.25);
+        items.push({
+          desc: `Creative Angle Ideation & Direct-Response Scriptwriting`,
           qty: videoCount,
-          unit: formatMoney(scriptUnit),
-          subtotal: formatMoney(scriptUnit * videoCount)
+          unit: formatCurrency(scriptUnitUSD),
+          subtotal: formatCurrency(scriptUnitUSD * videoCount)
         });
       }
 
       if (document.getElementById('addon-whitelisting').checked) {
-        const whiteUnit = Math.max(250000, lastCalc.baseFee * 0.35);
-        rows.push({
-          desc: `Akses Spark Ads / Whitelisting Code Akun Creator`,
+        const whiteUnitUSD = Math.max(50, valuation.baseFeeUSD * 0.35);
+        items.push({
+          desc: `Spark Ads / Whitelisting Code Access (Creator Identity Token)`,
           qty: videoCount,
-          unit: formatMoney(whiteUnit),
-          subtotal: formatMoney(whiteUnit * videoCount)
+          unit: formatCurrency(whiteUnitUSD),
+          subtotal: formatCurrency(whiteUnitUSD * videoCount)
         });
       }
 
       if (photoCount > 0) {
-        const photoUnit = Math.max(75000, lastCalc.baseFee * 0.15);
-        rows.push({
-          desc: `Foto Statis High-Res UGC (Product/Lifestyle)`,
+        const photoUnitUSD = Math.max(25, valuation.baseFeeUSD * 0.15);
+        items.push({
+          desc: `High-Resolution Editorial UGC Product Stills (eCommerce/Feed)`,
           qty: photoCount,
-          unit: formatMoney(photoUnit),
-          subtotal: formatMoney(photoUnit * photoCount)
+          unit: formatCurrency(photoUnitUSD),
+          subtotal: formatCurrency(photoUnitUSD * photoCount)
         });
       }
 
-      if (lastCalc.licensingFee > 0) {
-        rows.push({
-          desc: `Royalti Lisensi Iklan (${lastCalc.usageName})`,
+      if (valuation.licensingFeeUSD > 0) {
+        items.push({
+          desc: `Commercial Paid Media Distribution Rights (${valuation.usageLabel})`,
           qty: 1,
-          unit: formatMoney(lastCalc.licensingFee),
-          subtotal: formatMoney(lastCalc.licensingFee)
+          unit: formatCurrency(valuation.licensingFeeUSD),
+          subtotal: formatCurrency(valuation.licensingFeeUSD)
         });
       }
 
-      if (lastCalc.rushFee > 0) {
-        rows.push({
-          desc: `Rush Order Fee (Prioritas Kilat < 48 Jam)`,
+      if (valuation.rushFeeUSD > 0) {
+        items.push({
+          desc: `Priority Expedited Delivery (&lt; 48-Hour Turnaround Queue)`,
           qty: 1,
-          unit: formatMoney(lastCalc.rushFee),
-          subtotal: formatMoney(lastCalc.rushFee)
+          unit: formatCurrency(valuation.rushFeeUSD),
+          subtotal: formatCurrency(valuation.rushFeeUSD)
         });
       }
 
-      rows.forEach(item => {
+      items.forEach(item => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td class="py-2.5 font-medium text-white">${item.desc}</td>
-          <td class="py-2.5 text-center font-mono">${item.qty}</td>
-          <td class="py-2.5 text-right font-mono">${item.unit}</td>
-          <td class="py-2.5 text-right font-mono font-semibold text-slate-200">${item.subtotal}</td>
+          <td class="py-2.5 text-zinc-200 font-sans font-medium">${item.desc}</td>
+          <td class="py-2.5 text-center font-mono text-zinc-400">${item.qty}</td>
+          <td class="py-2.5 text-right font-mono text-zinc-400">${item.unit}</td>
+          <td class="py-2.5 text-right font-mono font-medium text-white">${item.subtotal}</td>
         `;
         tbody.appendChild(tr);
       });
 
-      // Subtotals & Grand Total
-      const subtotalIDR = lastCalc.totalRecommended;
-      document.getElementById('doc-subtotal').innerText = formatMoney(subtotalIDR);
+      // Subtotals & Final Total Calculation
+      const grossUSD = valuation.totalUSD;
+      document.getElementById('doc-subtotal').innerText = formatCurrency(grossUSD);
 
       const discountRow = document.getElementById('doc-discount-row');
-      let finalTotalIDR = subtotalIDR;
+      let netUSD = grossUSD;
 
       if (discountPct > 0) {
         discountRow.classList.remove('hidden');
-        const discountAmountIDR = subtotalIDR * (discountPct / 100);
-        finalTotalIDR = subtotalIDR - discountAmountIDR;
+        const discAmountUSD = grossUSD * (discountPct / 100);
+        netUSD = grossUSD - discAmountUSD;
         document.getElementById('doc-discount-val').innerText = discountPct;
-        document.getElementById('doc-discount-amount').innerText = '-' + formatMoney(discountAmountIDR);
+        document.getElementById('doc-discount-amount').innerText = '-' + formatCurrency(discAmountUSD);
       } else {
         discountRow.classList.add('hidden');
       }
 
-      document.getElementById('doc-grand-total').innerText = formatMoney(finalTotalIDR);
-
-      // Save inputs
-      saveToStorage();
+      document.getElementById('doc-grand-total').innerText = formatCurrency(netUSD);
+      saveStorage();
     }
 
-    function updatePitchScripts() {
-      const cName = document.getElementById('input-creator-name').value || 'UGC Creator';
-      const cPort = document.getElementById('input-creator-portfolio').value || 'bento.me/myportfolio';
-      const bName = document.getElementById('input-client-name').value || 'Tim Brand';
-      const totalFormatted = formatMoney(lastCalc.totalRecommended);
-      const usageFormatted = lastCalc.usageName;
+    function updateScripts() {
+      const cName = document.getElementById('input-creator-name').value || 'Alex Rivera';
+      const cPort = document.getElementById('input-creator-portfolio').value || 'bento.me/alexrivera';
+      const bName = document.getElementById('input-client-name').value || 'Brand Team';
+      const formattedTotal = formatCurrency(valuation.totalUSD);
+      const usageFormatted = valuation.usageLabel;
 
-      // 1. Indonesian Formal Pitch
-      document.getElementById('script-id-formal').value = 
-`Halo ${bName},\n\nTerima kasih atas kesempatannya! Senang sekali bisa berdiskusi mengenai kampanye UGC ini.\n\nBerdasarkan arahan kreatif yang telah kita diskusikan, berikut rincian paket penawaran yang saya siapkan:\n- Deliverables: ${videoCount} Video 9:16 Short-form (15–60s siap tayang)\n- Variasi Testing: ${hookCount} Ekstra Hooks + ${ctaCount} Ekstra CTAs\n- Lisensi Penggunaan: ${usageFormatted}\n- Total Investasi: ${totalFormatted}\n\nPaket ini sudah mencakup konsep direct-response, riset hook, editing profesional, dan 1x revisi minor. Anda dapat melihat contoh hasil karya saya di sini: ${cPort}\n\nJika rincian ini sudah sesuai, saya siap mengirimkan invoice 50% DP untuk mengamankan slot produksi minggu ini. Terima kasih!\n\nSalam hangat,\n${cName}`;
+      // 1. Inbound Formal Response
+      document.getElementById('script-inbound').value = 
+`Hi ${bName},\n\nThanks for reaching out! I've reviewed your campaign goals and structured a tailored scope of work designed to drive maximum ROAS:\n\n• Core Deliverables: ${videoCount} Native 9:16 Video(s) (Full HD, 60fps, high-retention pacing)\n• Iteration Testing: ${hookCount} Additional Hook(s) + ${ctaCount} CTA Angle(s)\n• Paid Distribution Rights: ${usageFormatted}\n• Total Investment: ${formattedTotal}\n\nThis scope includes complete competitor angle research, authentic scriptwriting, professional color & audio mastering, and 1 complimentary revision cycle.\n\nYou can review my creative track record here: https://${cPort}\n\nIf this looks aligned, I will forward the 50% deposit invoice and shipping address to secure our production window for this week.\n\nBest,\n${cName}`;
 
-      // 2. English Outreach Pitch
-      document.getElementById('script-en-pitch').value = 
-`Hi ${bName} Team,\n\nThanks for reaching out! I'm thrilled about the opportunity to create high-performing UGC for your brand.\n\nBased on your campaign goals, here is my proposed scope of work:\n• Deliverables: ${videoCount} Edited 9:16 Video(s) (Full HD, direct-response focused)\n• Ad Optimization: ${hookCount} Extra Hook Variation(s) for A/B testing\n• Usage Rights: ${usageFormatted}\n• Total Investment: ${formatMoney(lastCalc.totalRecommended, 'USD')}\n\nYou can review my past UGC performance & portfolio here: https://${cPort}\n\nLet me know if this works for your team, and I can send over the formal agreement and shipping address to get started right away!\n\nBest regards,\n${cName}`;
+      // 2. Direct-Response Cold Outreach
+      document.getElementById('script-cold').value = 
+`Hi ${bName} Team,\n\nI’ve been studying your recent TikTok/Meta ad creatives and noticed a major untapped angle around customer pain-point storytelling that could significantly lift your CTR.\n\nI specialize in direct-response UGC engineered specifically for paid acquisition. Here is a sample high-performing structure I've prepped for you:\n• Deliverable: ${videoCount} Direct-Response Video with ${Math.max(2, hookCount)} Hook Variations for A/B testing\n• Usage Rights: ${usageFormatted}\n• Rate: ${formattedTotal}\n\nPast creative performance & case studies: https://${cPort}\n\nAre you open to reviewing 2 brief creative concepts this Thursday?\n\nBest,\n${cName}`;
 
-      // 3. Rejecting Barter / Gifted
-      document.getElementById('script-anti-barter').value = 
-`Halo ${bName},\n\nTerima kasih banyak atas tawarannya! Saya sangat mengagumi produk kalian dan senang produk tersebut cocok dengan audiens saya.\n\nNamun, untuk konten berstandar komersial (direct-response UGC dengan riset hook, pencahayaan studio, dan hak guna komersial), saat ini saya tidak menerima kerja sama barter produk (gifted collaboration).\n\nUntuk mendukung kampanye kalian, saya bisa memberikan penawaran Starter Package seharga ${formatMoney(lastCalc.baseFee)} (sudah termasuk 1 video berkualitas tinggi dan lisensi komersial).\n\nBeri tahu saya jika Anda ingin mengamankan paket spesial ini ya! Terima kasih banyak atas pengertiannya.`;
+      // 3. Pushing Back on Gifted / Barter
+      document.getElementById('script-gifted').value = 
+`Hi ${bName},\n\nThank you for thinking of me! I genuinely admire the brand and love the product line.\n\nBecause I operate as a dedicated performance marketing production studio—investing in direct-response research, 4K camera gear, and studio-grade lighting—I do not accept unpaid product-exchange (gifted) collaborations for commercial marketing assets.\n\nTo help test our creative synergy within your pilot budget, I can offer an introductory Starter Package at ${formatCurrency(valuation.baseFeeUSD)}, complete with commercial usage rights.\n\nLet me know if you would like to reserve a production slot for this month!\n\nWarmly,\n${cName}`;
 
-      // 4. Educating on Paid Ads Rights
-      document.getElementById('script-paid-rights').value = 
-`Halo ${bName},\n\nTerkait hak penggunaan iklan berbayar (Paid Ads / Spark Ads / Whitelisting):\n\nPerlu saya informasikan bahwa penayangan video untuk iklan berbayar dikenakan biaya lisensi terpisah dari posting organik biasa. Hal ini karena video tersebut akan disalurkan ke ribuan bahkan jutaan penonton di Ads Manager yang secara langsung menghasilkan traffic dan revenue bagi brand.\n\nUntuk lisensi ${usageFormatted}, investasinya adalah ${formatMoney(lastCalc.licensingFee)}, yang sudah mencakup izin komersial penuh selama masa kampanye tanpa risiko pelanggaran hak cipta visual.\n\nSemoga penjelasannya membantu dan mari kita maksimalkan ROI iklan kampanye ini bersama!`;
+      // 4. Usage Rights Explanation
+      document.getElementById('script-usage').value = 
+`Hi ${bName},\n\nRegarding the paid advertising usage rights on this quote:\n\nCommercial paid media rights are billed separately from organic creation because ad distribution reaches tens or hundreds of thousands of targeted prospective buyers through Ads Manager, directly scaling customer acquisition and bottom-line revenue for your brand.\n\nThe ${usageFormatted} licensing allocation (${formatCurrency(valuation.licensingFeeUSD)}) grants your team complete legal authorization to utilize my visual likeness, voice, and name across paid digital ad channels without copyright flags.\n\nLet me know if you’d like to finalize the agreement with this coverage!`;
     }
 
-    function copyToClipboard(elementId) {
-      const el = document.getElementById(elementId);
+    function copyToClipboard(id) {
+      const el = document.getElementById(id);
       if (!el) return;
       el.select();
       navigator.clipboard.writeText(el.value).then(() => {
-        showToast('Skrip berhasil disalin ke clipboard!');
+        showToast('Script copied to clipboard');
       });
     }
 
@@ -1271,9 +1307,9 @@
       const cName = document.getElementById('input-creator-name').value;
       const bName = document.getElementById('input-client-name').value;
       const total = document.getElementById('doc-grand-total').innerText;
-      const text = `PROPOSAL UGC - ${cName}\nUntuk: ${bName}\nTotal Investasi: ${total}\nLisensi: ${lastCalc.usageName}\nSyarat: 50% DP diawal, 1x revisi minor gratis.\nHubungi: ${document.getElementById('input-creator-handle').value}`;
+      const text = `PROPOSAL: ${cName} × ${bName}\nTotal Scope Investment: ${total}\nUsage Rights: ${valuation.usageLabel}\nDeliverables: ${videoCount} Video(s) + ${hookCount} Hook(s)\nPortfolio: ${document.getElementById('input-creator-portfolio').value}`;
       navigator.clipboard.writeText(text).then(() => {
-        showToast('Ringkasan penawaran berhasil disalin!');
+        showToast('Quote summary copied');
       });
     }
 
@@ -1284,28 +1320,28 @@
       toast.classList.remove('translate-y-20', 'opacity-0');
       setTimeout(() => {
         toast.classList.add('translate-y-20', 'opacity-0');
-      }, 3000);
+      }, 2500);
     }
 
-    function saveToStorage() {
+    function saveStorage() {
       const data = {
-        creatorName: document.getElementById('input-creator-name').value,
-        creatorHandle: document.getElementById('input-creator-handle').value,
-        creatorPort: document.getElementById('input-creator-portfolio').value,
-        creatorBank: document.getElementById('input-creator-bank').value
+        name: document.getElementById('input-creator-name').value,
+        handle: document.getElementById('input-creator-handle').value,
+        port: document.getElementById('input-creator-portfolio').value,
+        bank: document.getElementById('input-creator-bank').value
       };
-      localStorage.setItem('ugc_creator_profile', JSON.stringify(data));
+      localStorage.setItem('ugc_engine_profile', JSON.stringify(data));
     }
 
-    function loadFromStorage() {
-      const saved = localStorage.getItem('ugc_creator_profile');
+    function loadStorage() {
+      const saved = localStorage.getItem('ugc_engine_profile');
       if (saved) {
         try {
-          const data = JSON.parse(saved);
-          if (data.creatorName) document.getElementById('input-creator-name').value = data.creatorName;
-          if (data.creatorHandle) document.getElementById('input-creator-handle').value = data.creatorHandle;
-          if (data.creatorPort) document.getElementById('input-creator-portfolio').value = data.creatorPort;
-          if (data.creatorBank) document.getElementById('input-creator-bank').value = data.creatorBank;
+          const d = JSON.parse(saved);
+          if (d.name) document.getElementById('input-creator-name').value = d.name;
+          if (d.handle) document.getElementById('input-creator-handle').value = d.handle;
+          if (d.port) document.getElementById('input-creator-portfolio').value = d.port;
+          if (d.bank) document.getElementById('input-creator-bank').value = d.bank;
         } catch(e) {}
       }
     }
